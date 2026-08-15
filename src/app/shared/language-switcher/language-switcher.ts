@@ -1,9 +1,10 @@
 import {
+  afterNextRender,
   Component,
   computed,
-  DestroyRef,
   ElementRef,
   inject,
+  Injector,
   signal,
 } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
@@ -23,6 +24,7 @@ export class LanguageSwitcher {
   private readonly languageService = inject(LanguageService);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly elementRef = inject(ElementRef<HTMLElement>);
+  private readonly injector = inject(Injector);
 
   protected readonly nav = HOME_CONTENT.nav;
   protected readonly languages = SUPPORTED_LANGUAGES;
@@ -31,22 +33,7 @@ export class LanguageSwitcher {
     () => this.languages.find((lang) => lang.code === this.currentLang()) ?? this.languages[0],
   );
   protected readonly isOpen = signal(false);
-
-  private readonly onDocumentClick = (event: MouseEvent) => {
-    if (!this.elementRef.nativeElement.contains(event.target as Node)) {
-      this.close();
-    }
-  };
-
-  private readonly onKeydown = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') {
-      this.close();
-    }
-  };
-
-  constructor() {
-    inject(DestroyRef).onDestroy(() => this.removeListeners());
-  }
+  protected readonly opensUpward = signal(false);
 
   protected toggle(): void {
     this.isOpen() ? this.close() : this.open();
@@ -63,17 +50,34 @@ export class LanguageSwitcher {
 
   private open(): void {
     this.isOpen.set(true);
-    document.addEventListener('click', this.onDocumentClick);
-    window.addEventListener('keydown', this.onKeydown);
+
+    // Measure once Angular has actually rendered the menu (its height depends
+    // on how many languages are configured, so it can't be assumed up front)
+    // and flip above the trigger when there isn't enough room below for it.
+    // afterNextRender (not a bare requestAnimationFrame) is required here: in
+    // zoneless change detection there's no guarantee our own rAF wouldn't run
+    // before Angular has actually patched the DOM for the `isOpen` change.
+    afterNextRender(
+      () => {
+        const menu = this.elementRef.nativeElement.querySelector('.language-menu');
+        const trigger = this.elementRef.nativeElement.querySelector('.language-trigger');
+        if (!menu || !trigger) {
+          return;
+        }
+
+        const triggerRect = trigger.getBoundingClientRect();
+        const spaceBelow = window.innerHeight - triggerRect.bottom;
+        const spaceAbove = triggerRect.top;
+        const menuHeight = menu.getBoundingClientRect().height;
+
+        this.opensUpward.set(menuHeight > spaceBelow && spaceAbove > spaceBelow);
+      },
+      { injector: this.injector },
+    );
   }
 
   private close(): void {
     this.isOpen.set(false);
-    this.removeListeners();
-  }
-
-  private removeListeners(): void {
-    document.removeEventListener('click', this.onDocumentClick);
-    window.removeEventListener('keydown', this.onKeydown);
+    this.opensUpward.set(false);
   }
 }

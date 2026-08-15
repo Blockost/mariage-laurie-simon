@@ -1,4 +1,6 @@
 import { GB } from 'country-flag-icons/string/3x2';
+import { FR } from 'country-flag-icons/string/3x2';
+import { ES_CT } from 'country-flag-icons/string/3x2';
 
 export interface LanguageOption {
   readonly code: string;
@@ -11,4 +13,6 @@ export interface LanguageOption {
 // matching public/i18n/{code}.json file.
 export const SUPPORTED_LANGUAGES: readonly LanguageOption[] = [
   { code: 'en', nativeName: 'English', flagSvg: GB },
+  { code: 'fr', nativeName: 'Français', flagSvg: FR },
+  { code: 'es-ct', nativeName: 'Català', flagSvg: ES_CT },
 ];

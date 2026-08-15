@@ -51,12 +51,19 @@
   left: 0;
   z-index: theme.$z-index-drawer;
   min-width: 160px;
+  max-height: min(320px, calc(100vh - #{theme.$spacing-lg}));
   margin: 0;
   padding: theme.$spacing-xs;
   list-style: none;
   background: theme.$color-surface;
   border-radius: theme.$border-radius;
   box-shadow: 0 12px 30px oklch(0.2 0.05 155 / 20%);
+  overflow-y: auto;
+
+  &.opens-upward {
+    top: auto;
+    bottom: calc(100% + #{theme.$spacing-xs});
+  }
 }
 
 .language-option {

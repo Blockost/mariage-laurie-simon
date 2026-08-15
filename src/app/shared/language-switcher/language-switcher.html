@@ -12,7 +12,12 @@
   </button>
 
   @if (isOpen()) {
-    <ul class="language-menu" role="listbox" [attr.aria-label]="nav.availableLanguages | translate">
+    <ul
+      class="language-menu"
+      [class.opens-upward]="opensUpward()"
+      role="listbox"
+      [attr.aria-label]="nav.availableLanguages | translate"
+    >
       @for (lang of languages; track lang.code) {
         <li role="presentation">
           <button

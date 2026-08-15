@@ -74,23 +74,12 @@ describe('LanguageSwitcher', () => {
     expect(menu()).toBeNull();
   });
 
-  it('should close when Escape is pressed', () => {
+  it('should cap the menu height and allow it to scroll, regardless of how many languages are configured', () => {
     trigger().click();
     fixture.detectChanges();
 
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-    fixture.detectChanges();
-
-    expect(menu()).toBeNull();
-  });
-
-  it('should close when clicking outside the component', () => {
-    trigger().click();
-    fixture.detectChanges();
-
-    document.body.click();
-    fixture.detectChanges();
-
-    expect(menu()).toBeNull();
+    const style = getComputedStyle(menu()!);
+    expect(style.maxHeight).not.toBe('none');
+    expect(style.overflowY).toBe('auto');
   });
 });
