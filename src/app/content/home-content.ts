@@ -52,7 +52,7 @@ export const HOME_CONTENT: HomeContent = {
     description:
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor ' +
       'incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.',
-    mapUrl: 'https://maps.google.com',
+    mapUrl: 'https://maps.app.goo.gl/rfsv7jJ6NsMighaH7',
   },
   eventDetails: {
     title: 'Event Details',
