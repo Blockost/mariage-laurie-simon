@@ -1,5 +1,6 @@
 <nav class="nav-bar" [class.is-scrolled]="isScrolled()">
   <app-nav-links [navItems]="navItems" />
+  <app-language-switcher />
 </nav>
 
 <div class="mobile-bar" [class.is-scrolled]="isScrolled()">
@@ -50,6 +51,7 @@
     </button>
     <div class="mobile-drawer-links">
       <app-nav-links [navItems]="navItems" (linkActivated)="closeDrawer()" />
+      <app-language-switcher />
     </div>
   </div>
 }

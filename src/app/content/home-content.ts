@@ -17,6 +17,8 @@ export interface HomeContent {
     openMenu: string;
     siteNavigation: string;
     closeMenu: string;
+    switchLanguage: string;
+    availableLanguages: string;
   };
   hero: {
     eyebrow: string;
@@ -70,6 +72,8 @@ export const HOME_CONTENT: HomeContent = {
     openMenu: 'nav.openMenu',
     siteNavigation: 'nav.siteNavigation',
     closeMenu: 'nav.closeMenu',
+    switchLanguage: 'nav.switchLanguage',
+    availableLanguages: 'nav.availableLanguages',
   },
   hero: {
     eyebrow: 'hero.eyebrow',

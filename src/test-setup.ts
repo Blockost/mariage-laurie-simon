@@ -42,3 +42,43 @@ if (!('IntersectionObserver' in window)) {
   (globalThis as unknown as { IntersectionObserver: unknown }).IntersectionObserver =
     NoopIntersectionObserver;
 }
+
+// jsdom throws "localStorage is not available for opaque origins" because the
+// test environment has no real URL — swap in a tiny in-memory implementation
+// so specs can exercise real localStorage-backed behavior (e.g. LanguageService).
+try {
+  window.localStorage.setItem('__storage_test__', '1');
+  window.localStorage.removeItem('__storage_test__');
+} catch {
+  class MemoryStorage implements Storage {
+    private readonly store = new Map<string, string>();
+
+    get length(): number {
+      return this.store.size;
+    }
+
+    clear(): void {
+      this.store.clear();
+    }
+
+    getItem(key: string): string | null {
+      return this.store.has(key) ? this.store.get(key)! : null;
+    }
+
+    key(index: number): string | null {
+      return Array.from(this.store.keys())[index] ?? null;
+    }
+
+    removeItem(key: string): void {
+      this.store.delete(key);
+    }
+
+    setItem(key: string, value: string): void {
+      this.store.set(key, value);
+    }
+  }
+
+  const memoryStorage = new MemoryStorage();
+  Object.defineProperty(window, 'localStorage', { value: memoryStorage, configurable: true });
+  Object.defineProperty(globalThis, 'localStorage', { value: memoryStorage, configurable: true });
+}

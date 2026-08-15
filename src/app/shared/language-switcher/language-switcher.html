@@ -1,0 +1,32 @@
+<div class="language-switcher">
+  <button
+    type="button"
+    class="language-trigger"
+    (click)="toggle()"
+    [attr.aria-expanded]="isOpen()"
+    aria-haspopup="listbox"
+    [attr.aria-label]="nav.switchLanguage | translate"
+  >
+    <span class="flag-icon" [innerHTML]="trustFlag(activeLanguage().flagSvg)"></span>
+    <span class="language-name">{{ activeLanguage().nativeName }}</span>
+  </button>
+
+  @if (isOpen()) {
+    <ul class="language-menu" role="listbox" [attr.aria-label]="nav.availableLanguages | translate">
+      @for (lang of languages; track lang.code) {
+        <li role="presentation">
+          <button
+            type="button"
+            class="language-option"
+            role="option"
+            [attr.aria-selected]="lang.code === currentLang()"
+            (click)="selectLanguage(lang.code)"
+          >
+            <span class="flag-icon" [innerHTML]="trustFlag(lang.flagSvg)"></span>
+            <span class="language-name">{{ lang.nativeName }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

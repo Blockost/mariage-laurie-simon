@@ -1,0 +1,104 @@
+{
+  "nav": {
+    "home": "Home",
+    "openMenu": "Open menu",
+    "siteNavigation": "Site navigation",
+    "closeMenu": "Close menu",
+    "switchLanguage": "Switch language",
+    "availableLanguages": "Available languages"
+  },
+  "hero": {
+    "eyebrow": "We're getting married",
+    "photoAlt": "Laurie and Simon"
+  },
+  "couple": {
+    "names": "Laurie & Simon",
+    "initials": "L & S",
+    "weddingDate": "July 17, 2027"
+  },
+  "location": {
+    "eyebrow": "Where to find us",
+    "title": "Location",
+    "venueName": "Domaine de la mairie de Fuilla",
+    "address": "165 ancien chemin de Villefranche, 66820 Fuilla",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.",
+    "mapUrl": "https://maps.app.goo.gl/rfsv7jJ6NsMighaH7",
+    "directionsLabel": "Get Directions"
+  },
+  "eventDetails": {
+    "eyebrow": "Save the date",
+    "title": "Event Details",
+    "date": "Saturday, July 17, 2027",
+    "schedule": {
+      "ceremony": {
+        "name": "Ceremony",
+        "time": "3:00 PM",
+        "description": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod."
+      },
+      "cocktailHour": {
+        "name": "Cocktail Hour",
+        "time": "4:30 PM",
+        "description": "Tempor incididunt ut labore et dolore magna aliqua ut enim ad minim."
+      },
+      "receptionDinner": {
+        "name": "Reception & Dinner",
+        "time": "6:00 PM",
+        "description": "Veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea."
+      },
+      "party": {
+        "name": "Party",
+        "time": "10:00 PM",
+        "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum."
+      }
+    }
+  },
+  "dressCode": {
+    "eyebrow": "Look your best",
+    "title": "Dress Code",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    "doList": [
+      "Lorem ipsum cocktail attire",
+      "Dolor sit amet pastel or earth tones",
+      "Consectetur adipiscing comfortable shoes"
+    ],
+    "avoidList": ["White or ivory (reserved for the bride)", "Jeans or sneakers"],
+    "wearTitle": "What to Wear",
+    "avoidTitle": "What to Avoid"
+  },
+  "gift": {
+    "eyebrow": "A gift for us",
+    "title": "Wedding Gift",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "registryNote": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor."
+  },
+  "faq": {
+    "eyebrow": "Questions & Answers",
+    "title": "FAQ",
+    "items": {
+      "plusOne": {
+        "title": "Can I bring a plus-one?",
+        "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      },
+      "children": {
+        "title": "Are children welcome at the wedding?",
+        "content": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+      },
+      "rsvp": {
+        "title": "What's the best way to RSVP, and by when?",
+        "content": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+      },
+      "dietaryRestrictions": {
+        "title": "Will there be options for dietary restrictions?",
+        "content": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+      },
+      "parking": {
+        "title": "Is there parking available near the venue?",
+        "content": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam."
+      },
+      "photos": {
+        "title": "Can I take photos during the ceremony?",
+        "content": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos."
+      }
+    }
+  }
+}

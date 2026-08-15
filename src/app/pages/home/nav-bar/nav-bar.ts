@@ -1,11 +1,12 @@
 import { afterNextRender, Component, DestroyRef, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { HOME_CONTENT } from '../../../content/home-content';
+import { LanguageSwitcher } from '../../../shared/language-switcher/language-switcher';
 import { NavItem, NavLinks } from './nav-links/nav-links';
 
 @Component({
   selector: 'app-nav-bar',
-  imports: [NavLinks, TranslatePipe],
+  imports: [NavLinks, TranslatePipe, LanguageSwitcher],
   templateUrl: './nav-bar.html',
   styleUrl: './nav-bar.scss',
 })

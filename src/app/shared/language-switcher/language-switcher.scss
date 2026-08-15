@@ -1,0 +1,73 @@
+@use '../../../styles/theme';
+
+:host {
+  display: block;
+}
+
+.language-switcher {
+  position: relative;
+}
+
+.language-trigger,
+.language-option {
+  display: inline-flex;
+  align-items: center;
+  gap: theme.$spacing-xs;
+  font-family: theme.$font-family-heading;
+  font-weight: 600;
+  font-size: 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.language-trigger {
+  color: theme.$color-cream;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: theme.$color-gold;
+  }
+}
+
+.flag-icon {
+  display: inline-flex;
+  width: 22px;
+  border-radius: 2px;
+  overflow: hidden;
+  line-height: 0;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.language-menu {
+  position: absolute;
+  top: calc(100% + #{theme.$spacing-xs});
+  left: 0;
+  z-index: theme.$z-index-drawer;
+  min-width: 160px;
+  margin: 0;
+  padding: theme.$spacing-xs;
+  list-style: none;
+  background: theme.$color-surface;
+  border-radius: theme.$border-radius;
+  box-shadow: 0 12px 30px oklch(0.2 0.05 155 / 20%);
+}
+
+.language-option {
+  width: 100%;
+  padding: theme.$spacing-xs;
+  border-radius: calc(theme.$border-radius / 2);
+  color: theme.$color-text;
+
+  &:hover,
+  &[aria-selected='true'] {
+    background: oklch(0.2 0.05 155 / 8%);
+    color: theme.$color-berry;
+  }
+}
