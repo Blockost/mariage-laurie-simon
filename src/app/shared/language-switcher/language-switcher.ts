@@ -51,12 +51,14 @@ export class LanguageSwitcher {
   private open(): void {
     this.isOpen.set(true);
 
-    // Measure once Angular has actually rendered the menu (its height depends
-    // on how many languages are configured, so it can't be assumed up front)
-    // and flip above the trigger when there isn't enough room below for it.
-    // afterNextRender (not a bare requestAnimationFrame) is required here: in
-    // zoneless change detection there's no guarantee our own rAF wouldn't run
-    // before Angular has actually patched the DOM for the `isOpen` change.
+    /**
+     * Measure once Angular has actually rendered the menu (its height depends
+     * on how many languages are configured, so it can't be assumed up front)
+     * and flip above the trigger when there isn't enough room below for it.
+     * afterNextRender (not a bare requestAnimationFrame) is required here: in
+     * zoneless change detection there's no guarantee our own rAF wouldn't run
+     * before Angular has actually patched the DOM for the `isOpen` change.
+     */
     afterNextRender(
       () => {
         const menu = this.elementRef.nativeElement.querySelector('.language-menu');

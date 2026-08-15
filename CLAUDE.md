@@ -43,3 +43,4 @@ The site is fully wired for multi-language support via `@ngx-translate/core` + `
 - Style: 2-space indent, single quotes, 100-char print width (Prettier config in `.prettierrc`, enforced via `.editorconfig`).
 - Components generated with `ng generate component` default to SCSS styles (`angular.json` schematics config) — keep using SCSS for new components.
 - TypeScript is strict; keep to the existing `tsconfig.app.json` / `tsconfig.spec.json` split (app code vs. test code).
+- Use JSDoc instead of single-line or multi-line comments when possible
