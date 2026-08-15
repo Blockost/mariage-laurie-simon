@@ -1,0 +1,29 @@
+@for (item of items(); track $index; let i = $index) {
+  <div class="accordion-item">
+    <h3 class="accordion-header">
+      <button
+        type="button"
+        class="accordion-trigger"
+        [id]="headerId(i)"
+        [attr.aria-expanded]="isOpen(i)"
+        [attr.aria-controls]="panelId(i)"
+        (click)="toggle(i)"
+      >
+        <span class="accordion-question">{{ item.title }}</span>
+        <span class="accordion-icon" aria-hidden="true"></span>
+      </button>
+    </h3>
+    <div
+      class="accordion-panel"
+      [class.is-open]="isOpen(i)"
+      [id]="panelId(i)"
+      role="region"
+      [attr.aria-labelledby]="headerId(i)"
+      [attr.inert]="isOpen(i) ? null : ''"
+    >
+      <div class="accordion-panel-inner">
+        <p>{{ item.content }}</p>
+      </div>
+    </div>
+  </div>
+}

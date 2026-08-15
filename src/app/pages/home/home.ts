@@ -5,6 +5,7 @@ import { LocationSection } from './sections/location-section/location-section';
 import { EventDetailsSection } from './sections/event-details-section/event-details-section';
 import { DressCodeSection } from './sections/dress-code-section/dress-code-section';
 import { GiftSection } from './sections/gift-section/gift-section';
+import { FaqSection } from './sections/faq-section/faq-section';
 import { Footer } from './footer/footer';
 
 @Component({
@@ -16,6 +17,7 @@ import { Footer } from './footer/footer';
     EventDetailsSection,
     DressCodeSection,
     GiftSection,
+    FaqSection,
     Footer,
   ],
   templateUrl: './home.html',

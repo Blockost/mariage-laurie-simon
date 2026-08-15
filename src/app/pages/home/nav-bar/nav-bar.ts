@@ -19,6 +19,7 @@ export class NavBar {
     { label: HOME_CONTENT.eventDetails.title, fragment: 'event-details' },
     { label: HOME_CONTENT.dressCode.title, fragment: 'dress-code' },
     { label: HOME_CONTENT.gift.title, fragment: 'gift' },
+    { label: HOME_CONTENT.faq.title, fragment: 'faq' },
   ];
 
   // The nav is a fixed-position overlay atop the full-bleed hero, so there's no

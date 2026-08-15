@@ -1,0 +1,36 @@
+@use '../../../../../styles/theme';
+
+.faq-section {
+  position: relative;
+  padding: theme.$spacing-2xl theme.$spacing-md;
+  background: theme.$color-background;
+}
+
+.section-inner {
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: theme.$color-berry;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.section-title {
+  font-family: theme.$font-family-heading;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  color: theme.$color-ink;
+  margin: 0;
+}
+
+app-accordion {
+  display: block;
+  margin-top: 48px;
+  text-align: left;
+}
