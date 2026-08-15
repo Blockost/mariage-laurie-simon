@@ -1,10 +1,11 @@
 import { afterNextRender, Component, DestroyRef, inject, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { HOME_CONTENT } from '../../../content/home-content';
 import { NavItem, NavLinks } from './nav-links/nav-links';
 
 @Component({
   selector: 'app-nav-bar',
-  imports: [NavLinks],
+  imports: [NavLinks, TranslatePipe],
   templateUrl: './nav-bar.html',
   styleUrl: './nav-bar.scss',
 })
@@ -12,9 +13,10 @@ export class NavBar {
   protected readonly isScrolled = signal(false);
   protected readonly isDrawerOpen = signal(false);
   protected readonly initials = HOME_CONTENT.couple.initials;
+  protected readonly nav = HOME_CONTENT.nav;
 
   protected readonly navItems: readonly NavItem[] = [
-    { label: 'Home', fragment: 'home' },
+    { label: HOME_CONTENT.nav.home, fragment: 'home' },
     { label: HOME_CONTENT.location.title, fragment: 'location' },
     { label: HOME_CONTENT.eventDetails.title, fragment: 'event-details' },
     { label: HOME_CONTENT.dressCode.title, fragment: 'dress-code' },
@@ -23,7 +25,7 @@ export class NavBar {
   ];
 
   // The nav is a fixed-position overlay atop the full-bleed hero, so there's no
-  // "nav's own height" to measure anymore. Instead it fades in an opaque
+  // "nav's own height" to measure anymore. Instead, it fades in an opaque
   // background once scrolled past roughly the hero's height (60% of viewport
   // height), matching the design spec.
   private readonly onScroll = () => {

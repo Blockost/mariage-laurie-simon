@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { HOME_CONTENT } from '../../../content/home-content';
 import { Hero } from './hero';
@@ -10,6 +11,7 @@ describe('Hero', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Hero],
+      providers: [provideTranslateService({})],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Hero);

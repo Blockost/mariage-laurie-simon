@@ -9,7 +9,7 @@
         [attr.aria-controls]="panelId(i)"
         (click)="toggle(i)"
       >
-        <span class="accordion-question">{{ item.title }}</span>
+        <span class="accordion-question">{{ item.title | translate }}</span>
         <span class="accordion-icon" aria-hidden="true"></span>
       </button>
     </h3>
@@ -22,7 +22,7 @@
       [attr.inert]="isOpen(i) ? null : ''"
     >
       <div class="accordion-panel-inner">
-        <p>{{ item.content }}</p>
+        <p>{{ item.content | translate }}</p>
       </div>
     </div>
   </div>

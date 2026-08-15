@@ -1,4 +1,5 @@
 import { Component, input, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 export interface AccordionItem {
   readonly title: string;
@@ -7,7 +8,7 @@ export interface AccordionItem {
 
 @Component({
   selector: 'app-accordion',
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './accordion.html',
   styleUrl: './accordion.scss',
 })

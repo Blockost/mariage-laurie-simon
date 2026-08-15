@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { NavItem, NavLinks } from './nav-links';
 
@@ -14,6 +15,7 @@ describe('NavLinks', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NavLinks],
+      providers: [provideTranslateService({})],
     }).compileComponents();
 
     fixture = TestBed.createComponent(NavLinks);

@@ -2,18 +2,18 @@
   <div class="corner-accent" aria-hidden="true"></div>
   <div class="section-inner">
     <div class="section-header">
-      <p class="eyebrow">Save the date</p>
-      <h2 class="section-title">{{ content.title }}</h2>
-      <p class="event-date">{{ content.date }}</p>
+      <p class="eyebrow">{{ content.eyebrow | translate }}</p>
+      <h2 class="section-title">{{ content.title | translate }}</h2>
+      <p class="event-date">{{ content.date | translate }}</p>
     </div>
 
     <ol class="schedule">
       @for (item of content.schedule; track item.name) {
         <li class="schedule-item">
-          <div class="schedule-time">{{ item.time }}</div>
+          <div class="schedule-time">{{ item.time | translate }}</div>
           <div class="schedule-body">
-            <h3 class="schedule-name">{{ item.name }}</h3>
-            <p class="schedule-description">{{ item.description }}</p>
+            <h3 class="schedule-name">{{ item.name | translate }}</h3>
+            <p class="schedule-description">{{ item.description | translate }}</p>
           </div>
         </li>
       }

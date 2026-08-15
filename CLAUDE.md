@@ -21,6 +21,16 @@ Wedding website for Laurie & Simon, built with Angular 22 (zoneless-ready, stand
 - **Config split**: `app.config.ts` (browser providers) is merged with `app.config.server.ts` (server-only providers, e.g. `provideServerRendering`) via `mergeApplicationConfig` — keep browser-only vs. server-only providers in their respective files.
 - **Bootstrap**: `src/main.ts` (browser) and `src/main.server.ts` (server) are the two entry points; don't need to be touched when adding features/routes.
 
+## Internationalization (i18n)
+
+The site is fully wired for multi-language support via `@ngx-translate/core` + `@ngx-translate/http-loader` (bootstrapped in `src/app/app.config.ts`, loading `public/i18n/{lang}.json` via `provideTranslateService`). **No user-facing text may be hardcoded directly in a component or template file** — every string (including eyebrows, button/link labels, card titles, `alt`/`aria-label` attributes, etc.) must go through a translation key. This applies to all future work, not just the home page.
+
+- **Pattern**: content lives in a typed object (see `src/app/content/home-content.ts`'s `HOME_CONTENT`) whose leaf values are translation *keys* (strings like `'location.title'`), not literal text. Components expose a `protected readonly content = HOME_CONTENT.xxx;` field and templates render it through the `translate` pipe: `{{ content.title | translate }}`. Property bindings need the pipe inside the binding too, e.g. `[alt]="content.photoAlt | translate"`.
+- **Key naming**: dotted path matching the object structure the key lives in (`couple.names`, `dressCode.wearTitle`). Arrays of primitives (e.g. `doList`) use numeric-index keys (`dressCode.doList.0`); arrays of objects (e.g. FAQ items, event schedule) use a short semantic slug per item (`faq.items.plusOne.title`, `eventDetails.schedule.ceremony.name`) rather than an index, so keys stay meaningful in the JSON files.
+- **New reusable components** (e.g. `src/app/shared/accordion/`) that render arbitrary text should apply the `translate` pipe internally and expect their string inputs to already be translation keys — keeps the component itself simple and consistent with every other content-driven component, rather than pre-resolving translations at the call site.
+- **`public/i18n/en.json`** is the source of truth right now — add every new key there with real English text as part of the same change that introduces the key. **`public/i18n/fr.json` is intentionally left as `{}`** until a dedicated translation pass happens later; do not add keys there.
+- **Tests**: any component using `TranslatePipe` needs `provideTranslateService({})` in its spec's `TestBed.configureTestingModule({ providers: [...] })` — no loader/lang needed, since the default `TranslateNoOpLoader` treats every key as "missing" and returns the key string unchanged, which matches assertions comparing against `HOME_CONTENT` values (now key strings, not English text).
+
 ## Working with Claude Code
 
 - During planning, be thorough about asking clarifying questions rather than assuming. Actively look for corner cases, ambiguous requirements, and unstated constraints (e.g. deployment target, breakpoints, URL structure, a11y/close/interaction behavior) and surface them via questions before committing to a plan.

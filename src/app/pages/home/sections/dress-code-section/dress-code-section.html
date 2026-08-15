@@ -1,23 +1,23 @@
 <section class="dress-code-section" id="dress-code" appRevealOnScroll>
   <div class="section-inner">
-    <p class="eyebrow">Look your best</p>
-    <h2 class="section-title">{{ content.title }}</h2>
-    <p class="description">{{ content.description }}</p>
+    <p class="eyebrow">{{ content.eyebrow | translate }}</p>
+    <h2 class="section-title">{{ content.title | translate }}</h2>
+    <p class="description">{{ content.description | translate }}</p>
 
     <div class="cards">
       <div class="card">
-        <h3 class="card-title wear-title">What to Wear</h3>
+        <h3 class="card-title wear-title">{{ content.wearTitle | translate }}</h3>
         <ul class="wear-list">
           @for (item of content.doList; track item) {
-            <li>{{ item }}</li>
+            <li>{{ item | translate }}</li>
           }
         </ul>
       </div>
       <div class="card">
-        <h3 class="card-title avoid-title">What to Avoid</h3>
+        <h3 class="card-title avoid-title">{{ content.avoidTitle | translate }}</h3>
         <ul class="avoid-list">
           @for (item of content.avoidList; track item) {
-            <li>{{ item }}</li>
+            <li>{{ item | translate }}</li>
           }
         </ul>
       </div>

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { GiftSection } from './gift-section';
 
@@ -9,6 +10,7 @@ describe('GiftSection', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [GiftSection],
+      providers: [provideTranslateService({})],
     }).compileComponents();
 
     fixture = TestBed.createComponent(GiftSection);

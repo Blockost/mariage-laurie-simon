@@ -1,4 +1,5 @@
 import { Component, input, output } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 export interface NavItem {
   readonly label: string;
@@ -7,7 +8,7 @@ export interface NavItem {
 
 @Component({
   selector: 'app-nav-links',
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './nav-links.html',
   styleUrl: './nav-links.scss',
 })

@@ -2,14 +2,14 @@
   <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
   <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
 
-  <p class="hero-eyebrow">We're getting married</p>
-  <h1 class="hero-name">{{ content.names }}</h1>
+  <p class="hero-eyebrow">{{ hero.eyebrow | translate }}</p>
+  <h1 class="hero-name">{{ content.names | translate }}</h1>
 
   <div class="hero-photo-wrap">
-    <img class="hero-photo" src="images/wedding_us_bw.jpeg" alt="Laurie and Simon" />
+    <img class="hero-photo" src="images/wedding_us_bw.jpeg" [alt]="hero.photoAlt | translate" />
   </div>
 
-  <p class="hero-date">{{ content.weddingDate }}</p>
+  <p class="hero-date">{{ content.weddingDate | translate }}</p>
 
   <div class="hero-scroll-hint" aria-hidden="true">
     <svg viewBox="0 0 24 24" width="28" height="28">

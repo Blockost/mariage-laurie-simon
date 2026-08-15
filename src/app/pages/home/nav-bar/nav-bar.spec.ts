@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { HOME_CONTENT } from '../../../content/home-content';
 import { NavBar } from './nav-bar';
@@ -26,6 +27,7 @@ describe('NavBar', () => {
 
     await TestBed.configureTestingModule({
       imports: [NavBar],
+      providers: [provideTranslateService({})],
     }).compileComponents();
 
     fixture = TestBed.createComponent(NavBar);
@@ -47,7 +49,7 @@ describe('NavBar', () => {
   it('should expose one nav item per home section, labeled from HOME_CONTENT, plus a leading home item', () => {
     const labels = component['navItems'].map((item) => item.label);
     expect(labels).toEqual([
-      'Home',
+      HOME_CONTENT.nav.home,
       HOME_CONTENT.location.title,
       HOME_CONTENT.eventDetails.title,
       HOME_CONTENT.dressCode.title,

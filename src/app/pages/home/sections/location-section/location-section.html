@@ -1,18 +1,24 @@
 <section class="location-section" id="location" appRevealOnScroll>
   <div class="section-inner">
     <div class="section-header">
-      <p class="eyebrow">Where to find us</p>
-      <h2 class="section-title">{{ content.title }}</h2>
+      <p class="eyebrow">{{ content.eyebrow | translate }}</p>
+      <h2 class="section-title">{{ content.title | translate }}</h2>
     </div>
     <div class="content-row">
       <div class="venue-photo">
-        <img class="venue-photo-img" src="images/photo_fuilla.webp" [alt]="content.venueName" />
+        <img
+          class="venue-photo-img"
+          src="images/photo_fuilla.webp"
+          [alt]="content.venueName | translate"
+        />
       </div>
       <div class="venue-info">
-        <h3 class="venue-name">{{ content.venueName }}</h3>
-        <p class="address">{{ content.address }}</p>
-        <p class="description">{{ content.description }}</p>
-        <a class="map-link" [href]="content.mapUrl" target="_blank" rel="noopener">Get Directions</a>
+        <h3 class="venue-name">{{ content.venueName | translate }}</h3>
+        <p class="address">{{ content.address | translate }}</p>
+        <p class="description">{{ content.description | translate }}</p>
+        <a class="map-link" [href]="content.mapUrl | translate" target="_blank" rel="noopener">{{
+          content.directionsLabel | translate
+        }}</a>
       </div>
     </div>
   </div>
