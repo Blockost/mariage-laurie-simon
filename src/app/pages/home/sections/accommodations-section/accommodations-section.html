@@ -1,0 +1,17 @@
+<section class="accommodations-section" id="accommodations" appRevealOnScroll>
+  <div class="section-inner">
+    <p class="eyebrow">{{ content.eyebrow | translate }}</p>
+    <h2 class="section-title">{{ content.title | translate }}</h2>
+    <p class="description">{{ content.description | translate }}</p>
+
+    <div class="cards">
+      @for (option of content.options; track option.name) {
+        <div class="card">
+          <span class="card-category">{{ option.category | translate }}</span>
+          <h3 class="card-title">{{ option.name | translate }}</h3>
+          <p class="card-description">{{ option.description | translate }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

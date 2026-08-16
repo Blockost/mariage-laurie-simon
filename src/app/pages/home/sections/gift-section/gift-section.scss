@@ -8,17 +8,6 @@
   overflow: hidden;
 }
 
-.corner-accent {
-  position: absolute;
-  top: -80px;
-  left: -80px;
-  width: 280px;
-  height: 280px;
-  border-radius: 45% 55% 60% 40% / 50%;
-  background: radial-gradient(circle, color.change(theme.$color-cream, $alpha: 0.15), transparent 70%);
-  filter: blur(10px);
-}
-
 .section-inner {
   max-width: 680px;
   margin-inline: auto;

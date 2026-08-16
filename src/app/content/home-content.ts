@@ -11,6 +11,12 @@ export interface ScheduleItem {
   description: string;
 }
 
+export interface AccommodationOption {
+  name: string;
+  category: string;
+  description: string;
+}
+
 export interface HomeContent {
   nav: {
     home: string;
@@ -43,6 +49,12 @@ export interface HomeContent {
     title: string;
     date: string;
     schedule: ScheduleItem[];
+  };
+  accommodations: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    options: AccommodationOption[];
   };
   dressCode: {
     eyebrow: string;
@@ -117,6 +129,28 @@ export const HOME_CONTENT: HomeContent = {
         name: 'eventDetails.schedule.party.name',
         time: 'eventDetails.schedule.party.time',
         description: 'eventDetails.schedule.party.description',
+      },
+    ],
+  },
+  accommodations: {
+    eyebrow: 'accommodations.eyebrow',
+    title: 'accommodations.title',
+    description: 'accommodations.description',
+    options: [
+      {
+        name: 'accommodations.options.hotel.name',
+        category: 'accommodations.options.hotel.category',
+        description: 'accommodations.options.hotel.description',
+      },
+      {
+        name: 'accommodations.options.guesthouse.name',
+        category: 'accommodations.options.guesthouse.category',
+        description: 'accommodations.options.guesthouse.description',
+      },
+      {
+        name: 'accommodations.options.camping.name',
+        category: 'accommodations.options.camping.category',
+        description: 'accommodations.options.camping.description',
       },
     ],
   },

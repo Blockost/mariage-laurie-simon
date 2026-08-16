@@ -1,0 +1,82 @@
+@use '../../../../../styles/theme';
+
+.accommodations-section {
+  position: relative;
+  padding: theme.$spacing-2xl theme.$spacing-md;
+  background: theme.$color-sage;
+}
+
+.section-inner {
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: theme.$color-berry;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.section-title {
+  font-family: theme.$font-family-heading;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  color: theme.$color-ink;
+  margin: 0;
+}
+
+.description {
+  max-width: 640px;
+  margin: 0 auto 56px;
+  line-height: 1.7;
+  font-size: 1.15rem;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+}
+
+.card {
+  flex: 1 1 280px;
+  max-width: 340px;
+  text-align: left;
+  background: theme.$color-surface;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 12px 30px oklch(0.2 0.05 155 / 8%);
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+  }
+}
+
+.card-category {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: theme.$color-berry;
+  margin: 0 0 10px;
+}
+
+.card-title {
+  font-family: theme.$font-family-heading;
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 0 0 12px;
+}
+
+.card-description {
+  color: theme.$color-text-muted;
+  line-height: 1.7;
+  margin: 0;
+}

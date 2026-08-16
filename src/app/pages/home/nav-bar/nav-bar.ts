@@ -20,6 +20,7 @@ export class NavBar {
     { label: HOME_CONTENT.nav.home, fragment: 'home' },
     { label: HOME_CONTENT.location.title, fragment: 'location' },
     { label: HOME_CONTENT.eventDetails.title, fragment: 'event-details' },
+    { label: HOME_CONTENT.accommodations.title, fragment: 'accommodations' },
     { label: HOME_CONTENT.dressCode.title, fragment: 'dress-code' },
     { label: HOME_CONTENT.gift.title, fragment: 'gift' },
     { label: HOME_CONTENT.faq.title, fragment: 'faq' },
