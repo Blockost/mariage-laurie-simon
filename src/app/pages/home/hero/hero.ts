@@ -10,5 +10,4 @@ import { HOME_CONTENT } from '../../../content/home-content';
 })
 export class Hero {
   protected readonly content = HOME_CONTENT.couple;
-  protected readonly hero = HOME_CONTENT.hero;
 }

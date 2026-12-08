@@ -21,10 +21,6 @@ export interface HomeContent {
     switchLanguage: string;
     availableLanguages: string;
   };
-  hero: {
-    eyebrow: string;
-    photoAlt: string;
-  };
   couple: {
     names: string;
     initials: string;
@@ -87,10 +83,6 @@ export const HOME_CONTENT: HomeContent = {
     closeMenu: 'nav.closeMenu',
     switchLanguage: 'nav.switchLanguage',
     availableLanguages: 'nav.availableLanguages',
-  },
-  hero: {
-    eyebrow: 'hero.eyebrow',
-    photoAlt: 'hero.photoAlt',
   },
   couple: {
     names: 'couple.names',

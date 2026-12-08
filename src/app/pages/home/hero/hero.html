@@ -1,10 +1,14 @@
 <section class="hero-section" id="home">
-  <p class="hero-eyebrow">{{ hero.eyebrow | translate }}</p>
-  <h1 class="hero-name">{{ content.names | translate }}</h1>
+  <img
+    class="hero-bg"
+    src="images/flowers_bg.jpeg"
+    alt=""
+    aria-hidden="true"
+    fetchpriority="high"
+    decoding="async"
+  />
 
-  <div class="hero-photo-wrap">
-    <img class="hero-photo" src="images/wedding_us_bw.jpeg" [alt]="hero.photoAlt | translate" />
-  </div>
+  <h1 class="hero-name">{{ content.names | translate }}</h1>
 
   <p class="hero-date">{{ content.weddingDate | translate }}</p>
 
