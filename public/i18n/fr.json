@@ -1,1 +1,116 @@
-{}
+{
+  "nav": {
+    "home": "Accueil",
+    "openMenu": "Ouvrir le menu",
+    "siteNavigation": "Navigation du site",
+    "closeMenu": "Fermer le menu",
+    "switchLanguage": "Changer de langue",
+    "availableLanguages": "Langues disponibles"
+  },
+  "couple": {
+    "names": "Laurie & Simon",
+    "initials": "L & S",
+    "weddingDate": "17 juillet 2027"
+  },
+  "location": {
+    "title": "Lieu",
+    "venueName": "Domaine de la mairie de Fuilla",
+    "address": "165 ancien chemin de Villefranche, 66820 Fuilla",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.",
+    "mapUrl": "https://maps.app.goo.gl/rfsv7jJ6NsMighaH7",
+    "directionsLabel": "Itinéraire"
+  },
+  "eventDetails": {
+    "title": "Programme",
+    "date": "Samedi 17 juillet 2027",
+    "schedule": {
+      "ceremony": {
+        "name": "Cérémonie",
+        "time": "15h00",
+        "description": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod."
+      },
+      "cocktailHour": {
+        "name": "Vin d'honneur",
+        "time": "16h30",
+        "description": "Tempor incididunt ut labore et dolore magna aliqua ut enim ad minim."
+      },
+      "receptionDinner": {
+        "name": "Réception et dîner",
+        "time": "18h00",
+        "description": "Veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea."
+      },
+      "party": {
+        "name": "Soirée dansante",
+        "time": "22h00",
+        "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum."
+      }
+    }
+  },
+  "accommodations": {
+    "title": "Hébergements",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    "options": {
+      "hotel": {
+        "name": "Hôtel du Château",
+        "category": "Hôtel",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      },
+      "guesthouse": {
+        "name": "Chambres d'Hôtes La Vigne",
+        "category": "Chambres d'hôtes",
+        "description": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+      },
+      "camping": {
+        "name": "Camping Les Pins",
+        "category": "Camping",
+        "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+      }
+    }
+  },
+  "dressCode": {
+    "title": "Dress code",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    "doList": [
+      "Lorem ipsum tenue de cocktail",
+      "Dolor sit amet tons pastel ou couleurs terre",
+      "Consectetur adipiscing chaussures confortables"
+    ],
+    "avoidList": ["Blanc ou ivoire (réservés à la mariée)", "Jean ou baskets"],
+    "wearTitle": "À porter",
+    "avoidTitle": "À éviter"
+  },
+  "gift": {
+    "title": "Liste de mariage",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "registryNote": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor."
+  },
+  "faq": {
+    "title": "FAQ",
+    "items": {
+      "plusOne": {
+        "title": "Puis-je venir accompagné(e) ?",
+        "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      },
+      "children": {
+        "title": "Les enfants sont-ils les bienvenus ?",
+        "content": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+      },
+      "rsvp": {
+        "title": "Comment confirmer ma présence, et avant quelle date ?",
+        "content": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+      },
+      "dietaryRestrictions": {
+        "title": "Y aura-t-il des options pour les régimes alimentaires particuliers ?",
+        "content": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+      },
+      "parking": {
+        "title": "Y a-t-il un parking à proximité du lieu ?",
+        "content": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam."
+      },
+      "photos": {
+        "title": "Puis-je prendre des photos pendant la cérémonie ?",
+        "content": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos."
+      }
+    }
+  }
+}

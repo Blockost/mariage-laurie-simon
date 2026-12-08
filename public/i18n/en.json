@@ -13,7 +13,6 @@
     "weddingDate": "July 17, 2027"
   },
   "location": {
-    "eyebrow": "Where to find us",
     "title": "Location",
     "venueName": "Domaine de la mairie de Fuilla",
     "address": "165 ancien chemin de Villefranche, 66820 Fuilla",
@@ -22,7 +21,6 @@
     "directionsLabel": "Get Directions"
   },
   "eventDetails": {
-    "eyebrow": "Save the date",
     "title": "Event Details",
     "date": "Saturday, July 17, 2027",
     "schedule": {
@@ -49,7 +47,6 @@
     }
   },
   "accommodations": {
-    "eyebrow": "Where to stay",
     "title": "Accommodations",
     "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "options": {
@@ -71,7 +68,6 @@
     }
   },
   "dressCode": {
-    "eyebrow": "Look your best",
     "title": "Dress Code",
     "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "doList": [
@@ -84,13 +80,11 @@
     "avoidTitle": "What to Avoid"
   },
   "gift": {
-    "eyebrow": "A gift for us",
     "title": "Wedding Gift",
     "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     "registryNote": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor."
   },
   "faq": {
-    "eyebrow": "Questions & Answers",
     "title": "FAQ",
     "items": {
       "plusOne": {

@@ -3,7 +3,6 @@ import { Component } from '@angular/core';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 
 import { LanguageService } from './language.service';
-import { SUPPORTED_LANGUAGES } from './supported-languages';
 
 /**
  * LanguageService reads window.localStorage inside afterNextRender, which only fires
@@ -16,16 +15,24 @@ class TestHost {
 }
 
 describe('LanguageService', () => {
+  /** Overrides the browser's preferred languages (jsdom defaults to en-US). */
+  function setBrowserLanguages(languages: string[]): void {
+    Object.defineProperty(window.navigator, 'languages', { value: languages, configurable: true });
+  }
+
   afterEach(() => {
     window.localStorage.clear();
+    delete (window.navigator as { languages?: unknown }).languages;
+    document.documentElement.lang = '';
   });
 
-  async function createHost(
-    initialLang = 'en',
-  ): Promise<{ fixture: ComponentFixture<TestHost>; translate: TranslateService }> {
+  async function createHost(): Promise<{
+    fixture: ComponentFixture<TestHost>;
+    translate: TranslateService;
+  }> {
     await TestBed.configureTestingModule({
       imports: [TestHost],
-      providers: [provideTranslateService({ lang: initialLang, fallbackLang: initialLang })],
+      providers: [provideTranslateService({ lang: 'fr', fallbackLang: 'fr' })],
     }).compileComponents();
 
     const fixture = TestBed.createComponent(TestHost);
@@ -36,36 +43,61 @@ describe('LanguageService', () => {
     return { fixture, translate };
   }
 
-  it('should switch to the saved language on init when it differs from the current one and is supported', async () => {
-    window.localStorage.setItem('preferredLang', SUPPORTED_LANGUAGES[0].code);
-    /** Start from a different initial lang so the saved value genuinely differs. */
-    const { translate } = await createHost('fr');
-
-    expect(translate.currentLang()).toBe(SUPPORTED_LANGUAGES[0].code);
-  });
-
-  it('should leave the current language untouched when there is no saved language', async () => {
-    const { fixture, translate } = await createHost('en');
-
-    expect(fixture.componentInstance.languageService).toBeTruthy();
-    expect(window.localStorage.getItem('preferredLang')).toBeNull();
-    expect(translate.currentLang()).toBe('en');
-  });
-
-  it('should not call use() when the saved language is unsupported', async () => {
-    window.localStorage.setItem('preferredLang', 'xx');
+  it('should use the saved language over the browser language', async () => {
+    setBrowserLanguages(['fr-FR']);
+    window.localStorage.setItem('preferredLang', 'en');
     const { translate } = await createHost();
 
     expect(translate.currentLang()).toBe('en');
+  });
+
+  it('should use the browser language when nothing is saved', async () => {
+    setBrowserLanguages(['en-US', 'en']);
+    const { translate } = await createHost();
+
+    expect(translate.currentLang()).toBe('en');
+    expect(window.localStorage.getItem('preferredLang')).toBeNull();
+  });
+
+  it('should use the first supported browser language', async () => {
+    setBrowserLanguages(['es-ES', 'ca-ES', 'en']);
+    const { translate } = await createHost();
+
+    expect(translate.currentLang()).toBe('es-ct');
+  });
+
+  it('should fall back to French when no browser language is supported', async () => {
+    setBrowserLanguages(['es-ES', 'de']);
+    const { translate } = await createHost();
+
+    expect(translate.currentLang()).toBe('fr');
+  });
+
+  it('should ignore an unsupported saved language', async () => {
+    setBrowserLanguages(['de']);
+    window.localStorage.setItem('preferredLang', 'xx');
+    const { translate } = await createHost();
+
+    expect(translate.currentLang()).toBe('fr');
+  });
+
+  it('should keep <html lang> in sync with the current language', async () => {
+    setBrowserLanguages(['ca']);
+    const { fixture } = await createHost();
+    expect(document.documentElement.lang).toBe('ca');
+
+    fixture.componentInstance.languageService.selectLanguage('en');
+    TestBed.tick();
+    expect(document.documentElement.lang).toBe('en');
   });
 
   it('selectLanguage() should switch language and persist the choice', async () => {
     const { fixture, translate } = await createHost();
     const useSpy = vi.spyOn(translate, 'use');
 
-    fixture.componentInstance.languageService.selectLanguage(SUPPORTED_LANGUAGES[0].code);
+    fixture.componentInstance.languageService.selectLanguage('en');
 
-    expect(useSpy).toHaveBeenCalledWith(SUPPORTED_LANGUAGES[0].code);
-    expect(window.localStorage.getItem('preferredLang')).toBe(SUPPORTED_LANGUAGES[0].code);
+    expect(useSpy).toHaveBeenCalledWith('en');
+    expect(window.localStorage.getItem('preferredLang')).toBe('en');
   });
 });

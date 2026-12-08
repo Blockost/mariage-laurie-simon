@@ -1,1 +1,116 @@
-{}
+{
+  "nav": {
+    "home": "Inici",
+    "openMenu": "Obre el menú",
+    "siteNavigation": "Navegació del lloc web",
+    "closeMenu": "Tanca el menú",
+    "switchLanguage": "Canvia d'idioma",
+    "availableLanguages": "Idiomes disponibles"
+  },
+  "couple": {
+    "names": "Laurie & Simon",
+    "initials": "L & S",
+    "weddingDate": "17 de juliol de 2027"
+  },
+  "location": {
+    "title": "Lloc",
+    "venueName": "Domaine de la mairie de Fuilla",
+    "address": "165 ancien chemin de Villefranche, 66820 Fuilla",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.",
+    "mapUrl": "https://maps.app.goo.gl/rfsv7jJ6NsMighaH7",
+    "directionsLabel": "Com arribar-hi"
+  },
+  "eventDetails": {
+    "title": "Programa",
+    "date": "Dissabte, 17 de juliol de 2027",
+    "schedule": {
+      "ceremony": {
+        "name": "Cerimònia",
+        "time": "15.00 h",
+        "description": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod."
+      },
+      "cocktailHour": {
+        "name": "Aperitiu",
+        "time": "16.30 h",
+        "description": "Tempor incididunt ut labore et dolore magna aliqua ut enim ad minim."
+      },
+      "receptionDinner": {
+        "name": "Recepció i sopar",
+        "time": "18.00 h",
+        "description": "Veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea."
+      },
+      "party": {
+        "name": "Festa i ball",
+        "time": "22.00 h",
+        "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum."
+      }
+    }
+  },
+  "accommodations": {
+    "title": "Allotjaments",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    "options": {
+      "hotel": {
+        "name": "Hôtel du Château",
+        "category": "Hotel",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      },
+      "guesthouse": {
+        "name": "Chambres d'Hôtes La Vigne",
+        "category": "Casa d'hostes",
+        "description": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+      },
+      "camping": {
+        "name": "Camping Les Pins",
+        "category": "Càmping",
+        "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+      }
+    }
+  },
+  "dressCode": {
+    "title": "Codi de vestimenta",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    "doList": [
+      "Lorem ipsum vestit de còctel",
+      "Dolor sit amet tons pastel o colors terrosos",
+      "Consectetur adipiscing calçat còmode"
+    ],
+    "avoidList": ["Blanc o ivori (reservats per a la núvia)", "Texans o sabatilles esportives"],
+    "wearTitle": "Què portar",
+    "avoidTitle": "Què evitar"
+  },
+  "gift": {
+    "title": "Llista de noces",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "registryNote": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor."
+  },
+  "faq": {
+    "title": "Preguntes freqüents",
+    "items": {
+      "plusOne": {
+        "title": "Puc venir amb acompanyant?",
+        "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      },
+      "children": {
+        "title": "Els infants són benvinguts al casament?",
+        "content": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+      },
+      "rsvp": {
+        "title": "Com puc confirmar l'assistència, i fins quan?",
+        "content": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+      },
+      "dietaryRestrictions": {
+        "title": "Hi haurà opcions per a dietes especials o restriccions alimentàries?",
+        "content": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+      },
+      "parking": {
+        "title": "Hi ha aparcament a prop del lloc?",
+        "content": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam."
+      },
+      "photos": {
+        "title": "Puc fer fotos durant la cerimònia?",
+        "content": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos."
+      }
+    }
+  }
+}

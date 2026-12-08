@@ -20,6 +20,11 @@ describe('LanguageSwitcher', () => {
     return Array.from(fixture.nativeElement.querySelectorAll('.language-option'));
   }
 
+  /** Index in the picker of the language the switcher starts with (`en`). */
+  const activeIndex = SUPPORTED_LANGUAGES.findIndex((lang) => lang.code === 'en');
+  /** Index of another language, to test switching. */
+  const otherIndex = SUPPORTED_LANGUAGES.findIndex((lang) => lang.code === 'fr');
+
   beforeEach(async () => {
     window.localStorage.clear();
 
@@ -42,7 +47,7 @@ describe('LanguageSwitcher', () => {
   });
 
   it('should show the active language flag and native name in the trigger', () => {
-    expect(trigger().textContent?.trim()).toContain(SUPPORTED_LANGUAGES[0].nativeName);
+    expect(trigger().textContent?.trim()).toContain(SUPPORTED_LANGUAGES[activeIndex].nativeName);
     expect(trigger().querySelector('.flag-icon svg')).not.toBeNull();
   });
 
@@ -58,7 +63,7 @@ describe('LanguageSwitcher', () => {
     expect(menu()).not.toBeNull();
     expect(trigger().getAttribute('aria-expanded')).toBe('true');
     expect(options().length).toBe(SUPPORTED_LANGUAGES.length);
-    expect(options()[0].getAttribute('aria-selected')).toBe('true');
+    expect(options()[activeIndex].getAttribute('aria-selected')).toBe('true');
   });
 
   it('should switch language, persist the choice, and close when an option is clicked', () => {
@@ -66,11 +71,11 @@ describe('LanguageSwitcher', () => {
 
     trigger().click();
     fixture.detectChanges();
-    options()[0].click();
+    options()[otherIndex].click();
     fixture.detectChanges();
 
-    expect(useSpy).toHaveBeenCalledWith(SUPPORTED_LANGUAGES[0].code);
-    expect(window.localStorage.getItem('preferredLang')).toBe(SUPPORTED_LANGUAGES[0].code);
+    expect(useSpy).toHaveBeenCalledWith(SUPPORTED_LANGUAGES[otherIndex].code);
+    expect(window.localStorage.getItem('preferredLang')).toBe(SUPPORTED_LANGUAGES[otherIndex].code);
     expect(menu()).toBeNull();
   });
 

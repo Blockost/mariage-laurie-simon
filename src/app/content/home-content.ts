@@ -27,7 +27,6 @@ export interface HomeContent {
     weddingDate: string;
   };
   location: {
-    eyebrow: string;
     title: string;
     venueName: string;
     address: string;
@@ -36,19 +35,16 @@ export interface HomeContent {
     directionsLabel: string;
   };
   eventDetails: {
-    eyebrow: string;
     title: string;
     date: string;
     schedule: ScheduleItem[];
   };
   accommodations: {
-    eyebrow: string;
     title: string;
     description: string;
     options: AccommodationOption[];
   };
   dressCode: {
-    eyebrow: string;
     title: string;
     description: string;
     doList: string[];
@@ -57,13 +53,11 @@ export interface HomeContent {
     avoidTitle: string;
   };
   gift: {
-    eyebrow: string;
     title: string;
     description: string;
     registryNote: string;
   };
   faq: {
-    eyebrow: string;
     title: string;
     items: AccordionItem[];
   };
@@ -90,7 +84,6 @@ export const HOME_CONTENT: HomeContent = {
     weddingDate: 'couple.weddingDate',
   },
   location: {
-    eyebrow: 'location.eyebrow',
     title: 'location.title',
     venueName: 'location.venueName',
     address: 'location.address',
@@ -99,7 +92,6 @@ export const HOME_CONTENT: HomeContent = {
     directionsLabel: 'location.directionsLabel',
   },
   eventDetails: {
-    eyebrow: 'eventDetails.eyebrow',
     title: 'eventDetails.title',
     date: 'eventDetails.date',
     schedule: [
@@ -126,7 +118,6 @@ export const HOME_CONTENT: HomeContent = {
     ],
   },
   accommodations: {
-    eyebrow: 'accommodations.eyebrow',
     title: 'accommodations.title',
     description: 'accommodations.description',
     options: [
@@ -148,7 +139,6 @@ export const HOME_CONTENT: HomeContent = {
     ],
   },
   dressCode: {
-    eyebrow: 'dressCode.eyebrow',
     title: 'dressCode.title',
     description: 'dressCode.description',
     doList: ['dressCode.doList.0', 'dressCode.doList.1', 'dressCode.doList.2'],
@@ -157,13 +147,11 @@ export const HOME_CONTENT: HomeContent = {
     avoidTitle: 'dressCode.avoidTitle',
   },
   gift: {
-    eyebrow: 'gift.eyebrow',
     title: 'gift.title',
     description: 'gift.description',
     registryNote: 'gift.registryNote',
   },
   faq: {
-    eyebrow: 'faq.eyebrow',
     title: 'faq.title',
     items: [
       { title: 'faq.items.plusOne.title', content: 'faq.items.plusOne.content' },
