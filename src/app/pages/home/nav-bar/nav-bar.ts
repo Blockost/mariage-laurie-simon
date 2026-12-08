@@ -26,10 +26,12 @@ export class NavBar {
     { label: HOME_CONTENT.faq.title, fragment: 'faq' },
   ];
 
-  // The nav is a fixed-position overlay atop the full-bleed hero, so there's no
-  // "nav's own height" to measure anymore. Instead, it fades in an opaque
-  // background once scrolled past roughly the hero's height (60% of viewport
-  // height), matching the design spec.
+  /**
+   * The nav is a fixed-position overlay atop the full-bleed hero, so there's no
+   * "nav's own height" to measure. Instead, it fades in an opaque background once
+   * scrolled past roughly the hero's height (60% of viewport height), matching the
+   * design spec.
+   */
   private readonly onScroll = () => {
     this.isScrolled.set(window.scrollY > window.innerHeight * 0.6);
   };
@@ -40,11 +42,14 @@ export class NavBar {
     }
   };
 
+  /**
+   * window/document access is confined to the browser-only `afterNextRender`
+   * callback (and the cleanup registered inside it) so none of it runs during
+   * SSR/prerendering.
+   */
   constructor() {
     const destroyRef = inject(DestroyRef);
 
-    // window/document access is confined to this browser-only callback (and the
-    // cleanup registered inside it) so none of it runs during SSR/prerendering.
     afterNextRender(() => {
       window.addEventListener('scroll', this.onScroll, { passive: true });
       this.onScroll();

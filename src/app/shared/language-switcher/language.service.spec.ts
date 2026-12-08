@@ -5,9 +5,11 @@ import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { LanguageService } from './language.service';
 import { SUPPORTED_LANGUAGES } from './supported-languages';
 
-// LanguageService reads window.localStorage inside afterNextRender, which only fires
-// once a component has actually rendered — so it's exercised through a trivial
-// host component rather than TestBed.inject() alone.
+/**
+ * LanguageService reads window.localStorage inside afterNextRender, which only fires
+ * once a component has actually rendered — so it's exercised through a trivial
+ * host component rather than TestBed.inject() alone.
+ */
 @Component({ selector: 'app-test-host', template: '', imports: [] })
 class TestHost {
   constructor(public readonly languageService: LanguageService) {}
@@ -36,7 +38,7 @@ describe('LanguageService', () => {
 
   it('should switch to the saved language on init when it differs from the current one and is supported', async () => {
     window.localStorage.setItem('preferredLang', SUPPORTED_LANGUAGES[0].code);
-    // Start from a different initial lang so the saved value genuinely differs.
+    /** Start from a different initial lang so the saved value genuinely differs. */
     const { translate } = await createHost('fr');
 
     expect(translate.currentLang()).toBe(SUPPORTED_LANGUAGES[0].code);

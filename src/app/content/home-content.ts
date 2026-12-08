@@ -1,8 +1,3 @@
-// Translation keys for the home page. Each field maps to an entry in
-// public/i18n/{lang}.json, keyed by its path in this object (e.g.
-// `couple.names` here maps to the `couple.names` key in the JSON files).
-// Components read these keys and render them through the `translate` pipe.
-
 import { AccordionItem } from '../shared/accordion/accordion';
 
 export interface ScheduleItem {
@@ -78,6 +73,12 @@ export interface HomeContent {
   };
 }
 
+/**
+ * Translation keys for the home page. Each field maps to an entry in
+ * `public/i18n/{lang}.json`, keyed by its path in this object (e.g. `couple.names`
+ * here maps to the `couple.names` key in the JSON files). Components read these
+ * keys and render them through the `translate` pipe.
+ */
 export const HOME_CONTENT: HomeContent = {
   nav: {
     home: 'nav.home',

@@ -4,43 +4,99 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Wedding website for Laurie & Simon, built with Angular 22 (zoneless-ready, standalone components, SSR via Angular SSR + Express). The app is a freshly scaffolded Angular CLI project — `src/app/app.routes.ts` has no routes defined yet, so there is no established feature structure to follow yet; use idiomatic Angular 22 conventions (standalone components, `signal`-based state) when adding one.
+Single-page wedding website for Laurie & Simon (wedding: July 17, 2027, Domaine de la mairie de Fuilla). Built with Angular 22: **zoneless** change detection (no `zone.js` dependency), standalone components, `signal`/`input()`/`output()`-based APIs, SSR via Angular SSR + Express used for **prerendering only** (see Deployment). Many texts in `public/i18n/en.json` are still lorem-ipsum placeholders.
 
 ## Commands
 
-- `npm start` / `ng serve` — run the dev server at `http://localhost:4200/` (uses the `development` build configuration).
-- `ng build` — production build, output to `dist/`. `ng build --configuration development` (or `npm run watch` for a watched build) uses the dev configuration instead.
-- `ng test` — run unit tests via the Vitest-based Angular test runner (`@angular/build:unit-test`). To run a single test file, pass it directly, e.g. `ng test -- src/app/app.spec.ts`.
-- `npm run serve:ssr:mariage-laurie-simon` — run the built SSR server from `dist/mariage-laurie-simon/server/server.mjs` (run `ng build` first).
-- No e2e framework is configured.
+- `npm start` / `ng serve` — dev server at `http://localhost:4200/` (`development` configuration).
+- `ng build` — production build to `dist/mariage-laurie-simon/` (`browser/` + `server/`). `npm run watch` for a watched dev build.
+- `ng test` — unit tests via the Vitest-based Angular runner (`@angular/build:unit-test`, jsdom). Single file: `ng test --include src/app/app.spec.ts`. Non-watch run: `ng test --watch=false`.
+- `npm run serve:ssr:mariage-laurie-simon` — run the built Express server locally (after `ng build`). Only useful for local checks; it is not what production runs.
+- No e2e framework, no linter. Prettier is installed but has no npm script (`npx prettier --write <files>`).
+
+## Deployment (GitHub Pages — static only)
+
+`.github/workflows/deploy-pages.yml` runs on every push to `main` (and manually): `npm ci` → `ng build --configuration production --base-href /mariage-laurie-simon/` → publishes **only `dist/mariage-laurie-simon/browser`** (with `.nojekyll`) to GitHub Pages. Node 26 in CI.
+
+Consequences for any change:
+- **No server at runtime.** `src/server.ts` and any Express/REST endpoint never run in production. Anything dynamic (RSVP, forms, guest lookups) must be done client-side or via a third-party service.
+- **Every route must be prerenderable** (`app.routes.server.ts` uses `RenderMode.Prerender` for `**`; don't switch routes to `RenderMode.Server`). Route params need `getPrerenderParams`.
+- **Paths must be relative** — the site lives under `/mariage-laurie-simon/`. Use `images/foo.webp`, `i18n/`, never a leading `/`. In-page navigation uses `#fragment` hrefs.
+- **Search engines are blocked on purpose** (`public/robots.txt` disallows all; `index.html` has `noindex, nofollow`). Don't remove these.
 
 ## Architecture
 
-- **Rendering**: SSR is enabled with `outputMode: "server"` and prerendering (`src/app/app.routes.server.ts` sets `RenderMode.Prerender` for all routes, `**`). Client hydration is enabled via `provideClientHydration()` in `src/app/app.config.ts`. New routes added to `src/app/app.routes.ts` should have a matching entry considered in `app.routes.server.ts` if a different render mode (e.g. `Server` instead of `Prerender`) is needed.
-- **Server entry**: `src/server.ts` is an Express app wrapping `AngularNodeAppEngine`; it serves static assets from `dist/.../browser` and falls back to Angular SSR rendering for all other requests. Any custom REST endpoints should be added here (there's a marked placeholder spot before the catch-all handler). Listens on `process.env.PORT` (default 4000).
-- **Config split**: `app.config.ts` (browser providers) is merged with `app.config.server.ts` (server-only providers, e.g. `provideServerRendering`) via `mergeApplicationConfig` — keep browser-only vs. server-only providers in their respective files.
-- **Bootstrap**: `src/main.ts` (browser) and `src/main.server.ts` (server) are the two entry points; don't need to be touched when adding features/routes.
+```
+src/
+  index.html                 # <noscript> fallback for reveal-on-scroll, noindex meta
+  styles.scss                # @font-face, global resets, .reveal-on-scroll styles
+  styles/_theme.scss         # design tokens (colors, fonts, spacing, breakpoint, z-index)
+  styles/_animations.scss    # shared @keyframes
+  assets/fonts/              # Cinzel, Pinyon Script, Glacial Indifference (Manrope present but unused)
+  app/
+    app.routes.ts            # '' -> Home (only route)
+    content/home-content.ts  # HOME_CONTENT: typed translation keys for the whole page
+    pages/home/
+      home.html              # nav-bar, hero, sections (in order), footer
+      nav-bar/               # fixed desktop nav + mobile bar/drawer; nav-links/ child
+      hero/  footer/
+      sections/              # location, event-details, accommodations, dress-code, gift, faq
+    shared/
+      accordion/             # a11y accordion (used by FAQ)
+      language-switcher/     # switcher component, LanguageService, supported-languages.ts
+      reveal-on-scroll.ts    # appRevealOnScroll directive
+public/
+  i18n/{en,fr,es-ct}.json    # translations, loaded at runtime over HTTP
+  images/                    # served as-is (referenced as images/...)
+```
+
+- **Config split**: `app.config.ts` (browser providers: router, hydration, HttpClient, ngx-translate) is merged with `app.config.server.ts` (`provideServerRendering`) via `mergeApplicationConfig`. Keep browser-only vs. server-only providers in their respective files. `main.ts` / `main.server.ts` don't need touching.
+- **SSR safety rule**: code runs during prerendering, so `window`, `document`, `localStorage`, `IntersectionObserver`, etc. may only be touched inside `afterNextRender` (and cleanups registered from it) or in user-event handlers. See `NavBar`, `RevealOnScroll`, `LanguageService`. Under zoneless, use `afterNextRender` (with an `injector` when called outside the constructor) rather than `setTimeout`/`requestAnimationFrame` to wait for DOM updates — see `LanguageSwitcher.open()`.
+- **Adding a home-page section** touches all of:
+  1. `pages/home/sections/<name>-section/` component (`.ts/.html/.scss/.spec.ts`), importing `TranslatePipe` and `RevealOnScroll`.
+  2. Template root: `<section class="<name>-section" id="<name>" appRevealOnScroll>` → `<div class="section-inner">` → `.eyebrow`, `.section-title`, then content. Global `section[id]` already gets `scroll-margin-top` for the fixed nav.
+  3. Keys in `HOME_CONTENT` (+ its `HomeContent` interface) and in `en.json`.
+  4. An entry in `navItems` in `nav-bar.ts` (`fragment` must equal the section `id`).
+  5. The tag in `home.html`, in page order.
+
+## Styling
+
+- Always use tokens from `src/styles/_theme.scss` (`@use '../../styles/theme'` with the right relative depth → `theme.$color-berry`, `theme.$spacing-md`, `theme.$breakpoint-mobile`, …) rather than hardcoded colors, fonts, spacing or z-indexes. Palette is literal OKLCH values from the approved design ("forest": ink/berry/gold/cream/sage).
+- Fonts: headings `Cinzel`, script accents `PinyonScript`, body `Glacial Indifference` — via `theme.$font-family-*`.
+- Mobile breakpoint is `550px` (`theme.$breakpoint-mobile`).
+- Respect `prefers-reduced-motion` for any new animation (as `RevealOnScroll` and `styles.scss` do).
+- Component style budget: warning at 4 kB, error at 8 kB per component (production build). `nav-bar.scss` and `hero.scss` are already ~2.5–3 kB; move shared rules to global styles or partials rather than growing them.
+- Components generated with `ng generate component` default to SCSS — keep it that way.
 
 ## Internationalization (i18n)
 
-The site is fully wired for multi-language support via `@ngx-translate/core` + `@ngx-translate/http-loader` (bootstrapped in `src/app/app.config.ts`, loading `public/i18n/{lang}.json` via `provideTranslateService`). **No user-facing text may be hardcoded directly in a component or template file** — every string (including eyebrows, button/link labels, card titles, `alt`/`aria-label` attributes, etc.) must go through a translation key. This applies to all future work, not just the home page.
+Wired via `@ngx-translate/core` + `@ngx-translate/http-loader` (`provideTranslateService` in `app.config.ts`, `lang`/`fallbackLang` = `en`, loading `i18n/{lang}.json`). **No user-facing text may be hardcoded in a component or template** — every string (eyebrows, labels, titles, `alt`/`aria-label`, etc.) goes through a translation key. This applies to all future work.
 
-- **Pattern**: content lives in a typed object (see `src/app/content/home-content.ts`'s `HOME_CONTENT`) whose leaf values are translation *keys* (strings like `'location.title'`), not literal text. Components expose a `protected readonly content = HOME_CONTENT.xxx;` field and templates render it through the `translate` pipe: `{{ content.title | translate }}`. Property bindings need the pipe inside the binding too, e.g. `[alt]="content.photoAlt | translate"`.
-- **Key naming**: dotted path matching the object structure the key lives in (`couple.names`, `dressCode.wearTitle`). Arrays of primitives (e.g. `doList`) use numeric-index keys (`dressCode.doList.0`); arrays of objects (e.g. FAQ items, event schedule) use a short semantic slug per item (`faq.items.plusOne.title`, `eventDetails.schedule.ceremony.name`) rather than an index, so keys stay meaningful in the JSON files.
-- **New reusable components** (e.g. `src/app/shared/accordion/`) that render arbitrary text should apply the `translate` pipe internally and expect their string inputs to already be translation keys — keeps the component itself simple and consistent with every other content-driven component, rather than pre-resolving translations at the call site.
-- **`public/i18n/en.json`** is the source of truth right now — add every new key there with real English text as part of the same change that introduces the key. **`public/i18n/fr.json` is intentionally left as `{}`** until a dedicated translation pass happens later; do not add keys there.
-- **Tests**: any component using `TranslatePipe` needs `provideTranslateService({})` in its spec's `TestBed.configureTestingModule({ providers: [...] })` — no loader/lang needed, since the default `TranslateNoOpLoader` treats every key as "missing" and returns the key string unchanged, which matches assertions comparing against `HOME_CONTENT` values (now key strings, not English text).
-- **Language switcher**: `src/app/shared/language-switcher/` (rendered in the navbar, both desktop and inside the mobile drawer — see `nav-bar.html`). `supported-languages.ts` is the single place to add a language: import its flag from `country-flag-icons/string/3x2` and add a `{ code, nativeName, flagSvg }` entry — `code` must have a matching `public/i18n/{code}.json`. **Exception to the no-hardcoded-text rule**: `nativeName` values ("English", "Français") are deliberately literal, never run through `translate` — a language's own name must always display in that language regardless of the currently active locale. `LanguageService` (`providedIn: 'root'`) persists the choice to `localStorage` (key `preferredLang`) and restores it on next visit, falling back to `app.config.ts`'s configured `lang`/`fallbackLang` when nothing is saved yet.
-- **`localStorage` in tests**: jsdom throws `"localStorage is not available for opaque origins"` in this project's test environment (no real page URL), so `src/test-setup.ts` installs an in-memory polyfill on `window`/`globalThis` when the real one is unusable. Specs can use `window.localStorage` normally — no per-spec mocking needed.
+- **Pattern**: content lives in a typed object (`HOME_CONTENT` in `src/app/content/home-content.ts`) whose leaf values are translation *keys* (e.g. `'location.title'`), not text. Components expose `protected readonly content = HOME_CONTENT.xxx;` and templates use the pipe: `{{ content.title | translate }}`, `[alt]="content.photoAlt | translate"`.
+- **Key naming**: dotted path matching the object structure (`couple.names`, `dressCode.wearTitle`). Arrays of primitives use numeric-index keys (`dressCode.doList.0`) — in the JSON they are real arrays, resolved by index. Arrays of objects (FAQ items, schedule, accommodation options) use a semantic slug per item (`faq.items.plusOne.title`, `eventDetails.schedule.ceremony.name`).
+- **Non-text data also lives in translations**: e.g. `location.mapUrl`, venue/hotel proper names. Keep following this.
+- **Reusable components** that render arbitrary text (e.g. `shared/accordion/`) apply the `translate` pipe internally and take translation keys as inputs.
+- **`public/i18n/en.json` is the source of truth** — add every new key there with real English text in the same change that introduces it.
+- **`fr.json` and `es-ct.json` (Catalan) are translated later, in dedicated passes.** Don't add keys to them. Keys already present (e.g. `hero.eyebrow` in `fr.json`) stay as they are — don't remove or change them. Missing keys fall back to English.
+- **Language switcher**: `shared/language-switcher/`, rendered in the desktop nav and the mobile drawer (`nav-bar.html`). `supported-languages.ts` is the single place to add a language (flag from `country-flag-icons/string/3x2` + `{ code, nativeName, flagSvg }`, with a matching `public/i18n/{code}.json`). Current: `en`, `fr`, `es-ct`. **Exception to the no-hardcoded-text rule**: `nativeName` ("English", "Français", "Català") is literal and never translated.
+- **Persistence**: `LanguageService` (`providedIn: 'root'`) stores the choice in `localStorage` (`preferredLang`) and restores it after first render. Known limitations: the prerendered HTML is always English (non-English visitors briefly see English), and `<html lang>` stays `en` after switching.
+
+## Testing
+
+- Every component/directive/service has a co-located `.spec.ts` (Vitest globals: `describe`, `it`, `expect`, `vi`). Keep it that way for new code.
+- Any component using `TranslatePipe` needs `provideTranslateService({})` in its `TestBed` providers. With no loader, keys render unchanged, so assertions compare against `HOME_CONTENT` key strings.
+- `src/test-setup.ts` (wired via `angular.json` → `test.options.setupFiles`) polyfills what jsdom lacks: `matchMedia`, `IntersectionObserver` (no-op), and `localStorage` (in-memory, since jsdom throws for opaque origins). Specs can override with `vi.stubGlobal` when they need specific behavior.
+- jsdom has no real scrolling: set `window.scrollY` / `innerHeight` with `Object.defineProperty` and dispatch a `scroll` event (see `nav-bar.spec.ts`).
+- Code inside `afterNextRender` only runs once a component renders — test services that use it through a small host component (see `language.service.spec.ts`).
 
 ## Working with Claude Code
 
-- During planning, be thorough about asking clarifying questions rather than assuming. Actively look for corner cases, ambiguous requirements, and unstated constraints (e.g. deployment target, breakpoints, URL structure, a11y/close/interaction behavior) and surface them via questions before committing to a plan.
+- During planning, be thorough about asking clarifying questions rather than assuming. Actively look for corner cases, ambiguous requirements, and unstated constraints (e.g. breakpoints, URL structure, a11y/close/interaction behavior, static-hosting limits) and surface them via questions before committing to a plan.
 - Challenge the user's stated approach when a better one exists for UX, correctness, or maintainability — don't just implement the first framing given. Push back with the tradeoff, then let the user decide.
 
 ## Conventions
 
-- Style: 2-space indent, single quotes, 100-char print width (Prettier config in `.prettierrc`, enforced via `.editorconfig`).
-- Components generated with `ng generate component` default to SCSS styles (`angular.json` schematics config) — keep using SCSS for new components.
-- TypeScript is strict; keep to the existing `tsconfig.app.json` / `tsconfig.spec.json` split (app code vs. test code).
-- Use JSDoc instead of single-line or multi-line comments when possible
+- Style: 2-space indent, single quotes, 100-char print width (`.prettierrc`, `.editorconfig`).
+- TypeScript is strict; keep the `tsconfig.app.json` / `tsconfig.spec.json` split (app vs. test code).
+- Accessibility is expected: proper landmarks/headings, `aria-*` on interactive widgets (see accordion, drawer, language listbox), Escape closes overlays, decorative SVGs get `aria-hidden="true"`.
+- **Comments in TypeScript are JSDoc only** (`/** ... */`), placed on the declaration they describe (class, constructor, method, property, const, function). No `//` or `/* */` comments in `.ts` files — including specs and inline notes inside function bodies (use a one-line `/** ... */` there if a note is truly needed). File-level notes use `/** @file ... */`. SCSS files keep using `//` comments.

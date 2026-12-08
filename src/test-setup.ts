@@ -1,7 +1,9 @@
-// Global test-environment polyfills for browser APIs jsdom doesn't implement,
-// needed by RevealOnScroll (and anything else that queries media or observes
-// intersection). Individual specs may still override these globals (e.g. via
-// vi.stubGlobal) to assert on specific interaction behavior.
+/**
+ * @file Global test-environment polyfills for browser APIs jsdom doesn't implement,
+ * needed by RevealOnScroll (and anything else that queries media or observes
+ * intersection). Individual specs may still override these globals (e.g. via
+ * vi.stubGlobal) to assert on specific interaction behavior.
+ */
 
 if (!('matchMedia' in window)) {
   Object.defineProperty(window, 'matchMedia', {
@@ -43,9 +45,11 @@ if (!('IntersectionObserver' in window)) {
     NoopIntersectionObserver;
 }
 
-// jsdom throws "localStorage is not available for opaque origins" because the
-// test environment has no real URL — swap in a tiny in-memory implementation
-// so specs can exercise real localStorage-backed behavior (e.g. LanguageService).
+/**
+ * jsdom throws "localStorage is not available for opaque origins" because the
+ * test environment has no real URL — swap in a tiny in-memory implementation
+ * so specs can exercise real localStorage-backed behavior (e.g. LanguageService).
+ */
 try {
   window.localStorage.setItem('__storage_test__', '1');
   window.localStorage.removeItem('__storage_test__');

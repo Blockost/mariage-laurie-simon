@@ -6,8 +6,10 @@ import { NavBar } from './nav-bar';
 
 const STUBBED_VIEWPORT_HEIGHT = 800;
 
-// jsdom doesn't implement window.scrollTo (it's a documented no-op), so tests set
-// window.scrollY directly and dispatch a scroll event to simulate the browser.
+/**
+ * jsdom doesn't implement window.scrollTo (it's a documented no-op), so tests set
+ * window.scrollY directly and dispatch a scroll event to simulate the browser.
+ */
 function simulateScrollTo(y: number): void {
   Object.defineProperty(window, 'scrollY', { value: y, configurable: true });
   window.dispatchEvent(new Event('scroll'));
