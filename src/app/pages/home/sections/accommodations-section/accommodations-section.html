@@ -3,14 +3,119 @@
     <h2 class="section-title">{{ content.title | translate }}</h2>
     <p class="description">{{ content.description | translate }}</p>
 
-    <div class="cards">
-      @for (option of content.options; track option.name) {
-        <div class="card">
-          <span class="card-category">{{ option.category | translate }}</span>
-          <h3 class="card-title">{{ option.name | translate }}</h3>
-          <p class="card-description">{{ option.description | translate }}</p>
+    <div class="view-switch" role="group" [attr.aria-label]="content.view.label | translate">
+      <button
+        type="button"
+        [attr.aria-pressed]="view() === 'distance'"
+        (click)="view.set('distance')"
+      >
+        {{ content.view.byDistance | translate }}
+      </button>
+      <button type="button" [attr.aria-pressed]="view() === 'type'" (click)="view.set('type')">
+        {{ content.view.byType | translate }}
+      </button>
+    </div>
+
+    @if (view() === 'distance') {
+      <div class="cards">
+        @for (card of cards; track card.name) {
+          <ng-container
+            [ngTemplateOutlet]="cardTemplate"
+            [ngTemplateOutletContext]="{ $implicit: card, nested: false }"
+          />
+        }
+      </div>
+    } @else {
+      @for (group of groups; track group.type) {
+        <div class="group">
+          <h3 class="group-title">{{ content.types[group.type] | translate }}</h3>
+          <div class="cards">
+            @for (card of group.cards; track card.name) {
+              <ng-container
+                [ngTemplateOutlet]="cardTemplate"
+                [ngTemplateOutletContext]="{ $implicit: card, nested: true }"
+              />
+            }
+          </div>
         </div>
       }
-    </div>
+    }
   </div>
 </section>
+
+<ng-template #cardTemplate let-card let-nested="nested">
+  <article class="card">
+    <div class="card-media">
+      @if (card.photoUrl) {
+        <img
+          [src]="card.photoUrl"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+      } @else {
+        <svg class="card-placeholder" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6" />
+        </svg>
+      }
+    </div>
+
+    <div class="card-body">
+      <p class="card-category">
+        @for (label of card.typeLabels; track label) {
+          <span class="card-type">{{ label | translate }}</span>
+        }
+      </p>
+      @if (nested) {
+        <h4 class="card-title">{{ card.name }}</h4>
+      } @else {
+        <h3 class="card-title">{{ card.name }}</h3>
+      }
+      <p class="card-address">
+        @if (card.street) {
+          <span>{{ card.street }}</span>
+        }
+        <span>{{ card.townLine }}</span>
+      </p>
+      <p class="card-travel-time">
+        @if (card.travelMinutes; as minutes) {
+          {{ content.travelTime.range | translate: minutes }}
+        } @else {
+          {{ content.travelTime.inFuilla | translate }}
+        }
+      </p>
+
+      <a
+        class="card-map-link"
+        [href]="card.mapUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.aria-label]="content.mapLinkLabel | translate: { name: card.name }"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+          <circle cx="12" cy="9.5" r="2.5" />
+        </svg>
+        {{ content.mapLink | translate }}
+      </a>
+
+      @if (card.phone || card.websiteUrl) {
+        <p class="card-contact">
+          @if (card.phone) {
+            <a [href]="card.phoneHref">{{ card.phone }}</a>
+          }
+          @if (card.websiteUrl) {
+            <a
+              [href]="card.websiteUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="content.websiteLinkLabel | translate: { name: card.name }"
+              >{{ content.websiteLink | translate }}</a
+            >
+          }
+        </p>
+      }
+    </div>
+  </article>
+</ng-template>

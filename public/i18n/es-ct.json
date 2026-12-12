@@ -48,24 +48,26 @@
   },
   "accommodations": {
     "title": "Allotjaments",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-    "options": {
-      "hotel": {
-        "name": "Hôtel du Château",
-        "category": "Hotel",
-        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-      },
-      "guesthouse": {
-        "name": "Chambres d'Hôtes La Vigne",
-        "category": "Casa d'hostes",
-        "description": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-      },
-      "camping": {
-        "name": "Camping Les Pins",
-        "category": "Càmping",
-        "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
-      }
-    }
+    "description": "Aquí hi ha algunes adreces a Fuilla i als voltants, recollides per ajudar tothom a trobar on dormir. Són un punt de partida: no ens encarreguem de les reserves, que es fan directament amb cada allotjament. Alguns potser ja són complets, així que val la pena comprovar la disponibilitat per al cap de setmana del casament i reservar aviat.",
+    "types": {
+      "camping": "Càmping",
+      "gite": "Casa rural",
+      "guesthouse": "Casa d'hostes",
+      "hotel": "Hotel"
+    },
+    "travelTime": {
+      "inFuilla": "A Fuilla",
+      "range": "A {{min}}–{{max}} min"
+    },
+    "view": {
+      "label": "Visualització dels allotjaments",
+      "byDistance": "Per distància",
+      "byType": "Per tipus"
+    },
+    "websiteLink": "Veure el web",
+    "websiteLinkLabel": "Veure el web de {{name}} (s’obre en una pestanya nova)",
+    "mapLink": "Veure a Google Maps",
+    "mapLinkLabel": "Veure {{name}} a Google Maps (s’obre en una pestanya nova)"
   },
   "dressCode": {
     "title": "Codi de vestimenta",

@@ -48,24 +48,26 @@
   },
   "accommodations": {
     "title": "Hébergements",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-    "options": {
-      "hotel": {
-        "name": "Hôtel du Château",
-        "category": "Hôtel",
-        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-      },
-      "guesthouse": {
-        "name": "Chambres d'Hôtes La Vigne",
-        "category": "Chambres d'hôtes",
-        "description": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-      },
-      "camping": {
-        "name": "Camping Les Pins",
-        "category": "Camping",
-        "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
-      }
-    }
+    "description": "Voici quelques adresses à Fuilla et dans les environs, rassemblées pour aider chacun à trouver où dormir. Elles sont à prendre comme un point de départ : nous ne nous chargeons pas des réservations, qui se font directement auprès de chaque hébergement. Certains sont peut-être déjà complets, mieux vaut donc vérifier les disponibilités pour le week-end du mariage et réserver tôt.",
+    "types": {
+      "camping": "Camping",
+      "gite": "Gîte",
+      "guesthouse": "Chambres d'hôtes",
+      "hotel": "Hôtel"
+    },
+    "travelTime": {
+      "inFuilla": "À Fuilla",
+      "range": "À {{min}}–{{max}} min"
+    },
+    "view": {
+      "label": "Affichage des hébergements",
+      "byDistance": "Par distance",
+      "byType": "Par type"
+    },
+    "websiteLink": "Voir le site",
+    "websiteLinkLabel": "Voir le site de {{name}} (nouvel onglet)",
+    "mapLink": "Voir sur Google Maps",
+    "mapLinkLabel": "Voir {{name}} sur Google Maps (nouvel onglet)"
   },
   "dressCode": {
     "title": "Dress code",

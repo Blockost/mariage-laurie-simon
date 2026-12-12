@@ -36,6 +36,7 @@ src/
   app/
     app.routes.ts            # '' -> Home (only route)
     content/home-content.ts  # HOME_CONTENT: typed translation keys for the whole page
+    content/accommodations.ts # ACCOMMODATIONS: language-independent data (names, addresses, links) + helpers
     pages/home/
       home.html              # nav-bar, hero, sections (in order), footer
       nav-bar/               # fixed desktop nav + mobile bar/drawer; nav-links/ child
@@ -73,8 +74,8 @@ public/
 Wired via `@ngx-translate/core` + `@ngx-translate/http-loader` (`provideTranslateService` in `app.config.ts`, `lang`/`fallbackLang` = `DEFAULT_LANGUAGE` (`fr`, from `supported-languages.ts`), loading `i18n/{lang}.json`). **No user-facing text may be hardcoded in a component or template** — every string (labels, titles, `alt`/`aria-label`, etc.) goes through a translation key. This applies to all future work.
 
 - **Pattern**: content lives in a typed object (`HOME_CONTENT` in `src/app/content/home-content.ts`) whose leaf values are translation *keys* (e.g. `'location.title'`), not text. Components expose `protected readonly content = HOME_CONTENT.xxx;` and templates use the pipe: `{{ content.title | translate }}`, `[alt]="content.photoAlt | translate"`.
-- **Key naming**: dotted path matching the object structure (`couple.names`, `dressCode.wearTitle`). Arrays of primitives use numeric-index keys (`dressCode.doList.0`) — in the JSON they are real arrays, resolved by index. Arrays of objects (FAQ items, schedule, accommodation options) use a semantic slug per item (`faq.items.plusOne.title`, `eventDetails.schedule.ceremony.name`).
-- **Non-text data also lives in translations**: e.g. `location.mapUrl`, venue/hotel proper names. Keep following this.
+- **Key naming**: dotted path matching the object structure (`couple.names`, `dressCode.wearTitle`). Arrays of primitives use numeric-index keys (`dressCode.doList.0`) — in the JSON they are real arrays, resolved by index. Arrays of objects (FAQ items, schedule) use a semantic slug per item (`faq.items.plusOne.title`, `eventDetails.schedule.ceremony.name`).
+- **Non-text data also lives in translations**: e.g. `location.mapUrl`, the venue's proper name. Keep following this. **Exception**: the accommodations list (`content/accommodations.ts`) keeps names, addresses, phone numbers and URLs as plain TS data, because they're identical in every language. Only its labels (types, travel time, link texts) are translation keys.
 - **Reusable components** that render arbitrary text (e.g. `shared/accordion/`) apply the `translate` pipe internally and take translation keys as inputs.
 - **`public/i18n/en.json` is the source of truth** — add every new key there with real English text in the same change that introduces it.
 - **`fr.json` and `es-ct.json` (Catalan) must always match `en.json`, key for key.** Any change that adds, renames, removes or rewrites an English string updates both other files in the same change. `src/app/content/translations.spec.ts` enforces this: same keys in all three files, no blank values, and every `HOME_CONTENT` key present in `en.json`. When unsure how to phrase something in French, ask the user.

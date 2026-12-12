@@ -48,24 +48,26 @@
   },
   "accommodations": {
     "title": "Accommodations",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-    "options": {
-      "hotel": {
-        "name": "Hôtel du Château",
-        "category": "Hotel",
-        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-      },
-      "guesthouse": {
-        "name": "Chambres d'Hôtes La Vigne",
-        "category": "Guesthouse",
-        "description": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-      },
-      "camping": {
-        "name": "Camping Les Pins",
-        "category": "Camping",
-        "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
-      }
-    }
+    "description": "Here are a few addresses in and around Fuilla, gathered to help everyone find a place to stay. They're meant as a starting point: we're not handling bookings, which are made directly with each place. Some may already be fully booked, so it's best to check availability for the wedding weekend and book early.",
+    "types": {
+      "camping": "Campsite",
+      "gite": "Holiday cottage",
+      "guesthouse": "Guesthouse",
+      "hotel": "Hotel"
+    },
+    "travelTime": {
+      "inFuilla": "In Fuilla",
+      "range": "{{min}}–{{max}} min away"
+    },
+    "view": {
+      "label": "Accommodation display",
+      "byDistance": "By distance",
+      "byType": "By type"
+    },
+    "websiteLink": "Visit website",
+    "websiteLinkLabel": "Visit the {{name}} website (opens in a new tab)",
+    "mapLink": "See on Google Maps",
+    "mapLinkLabel": "View {{name}} on Google Maps (opens in a new tab)"
   },
   "dressCode": {
     "title": "Dress Code",

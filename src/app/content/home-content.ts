@@ -1,14 +1,9 @@
 import { AccordionItem } from '../shared/accordion/accordion';
+import { AccommodationType } from './accommodations';
 
 export interface ScheduleItem {
   name: string;
   time: string;
-  description: string;
-}
-
-export interface AccommodationOption {
-  name: string;
-  category: string;
   description: string;
 }
 
@@ -42,7 +37,20 @@ export interface HomeContent {
   accommodations: {
     title: string;
     description: string;
-    options: AccommodationOption[];
+    types: Record<AccommodationType, string>;
+    travelTime: {
+      inFuilla: string;
+      range: string;
+    };
+    view: {
+      label: string;
+      byDistance: string;
+      byType: string;
+    };
+    websiteLink: string;
+    websiteLinkLabel: string;
+    mapLink: string;
+    mapLinkLabel: string;
   };
   dressCode: {
     title: string;
@@ -120,23 +128,25 @@ export const HOME_CONTENT: HomeContent = {
   accommodations: {
     title: 'accommodations.title',
     description: 'accommodations.description',
-    options: [
-      {
-        name: 'accommodations.options.hotel.name',
-        category: 'accommodations.options.hotel.category',
-        description: 'accommodations.options.hotel.description',
-      },
-      {
-        name: 'accommodations.options.guesthouse.name',
-        category: 'accommodations.options.guesthouse.category',
-        description: 'accommodations.options.guesthouse.description',
-      },
-      {
-        name: 'accommodations.options.camping.name',
-        category: 'accommodations.options.camping.category',
-        description: 'accommodations.options.camping.description',
-      },
-    ],
+    types: {
+      camping: 'accommodations.types.camping',
+      gite: 'accommodations.types.gite',
+      guesthouse: 'accommodations.types.guesthouse',
+      hotel: 'accommodations.types.hotel',
+    },
+    travelTime: {
+      inFuilla: 'accommodations.travelTime.inFuilla',
+      range: 'accommodations.travelTime.range',
+    },
+    view: {
+      label: 'accommodations.view.label',
+      byDistance: 'accommodations.view.byDistance',
+      byType: 'accommodations.view.byType',
+    },
+    websiteLink: 'accommodations.websiteLink',
+    websiteLinkLabel: 'accommodations.websiteLinkLabel',
+    mapLink: 'accommodations.mapLink',
+    mapLinkLabel: 'accommodations.mapLinkLabel',
   },
   dressCode: {
     title: 'dressCode.title',

@@ -84,6 +84,33 @@ the table at the end.
     *Obrir el menú*)?
     **Answer:**
 
+17. **"Casa rural"** (French *gîte*, English *holiday cottage*): a self-catering rental
+    house. Is *casa rural* right here, or would *allotjament rural*, *gîte* or *casa de
+    lloguer* be better? (Shown as a category label on each accommodation card.)
+    **Answer:**
+
+18. **"A {{min}}–{{max}} min"** / **"A Fuilla"** (French *À 5–15 min* / *À Fuilla*): the
+    estimated travel time from each accommodation to the venue. Is "A 5–15 min" natural,
+    or would "A 5–15 min en cotxe" / "5–15 min de trajecte" be better?
+    **Answer:**
+
+19. **"Visualització dels allotjaments"**, **"Per distància"**, **"Per tipus"**: two
+    buttons that switch the accommodation list between sorted by distance and grouped by
+    type. *Visualització* is only read out by screen readers. Is it natural?
+    **Answer:**
+
+20. **"Veure el web"** and **"Veure el web de {{name}} (s'obre en una pestanya nova)"**,
+    **"Veure a Google Maps"**, **"Veure {{name}} a Google Maps (s'obre en una pestanya nova)"**:
+    link texts and the screen-reader labels for the accommodation links. Is *Veure* right here (rather than
+    *Visiteu el web*)?
+    **Answer:**
+
+21. **Accommodations introduction** (`accommodations.description`): written impersonally
+    on purpose, without addressing guests directly ("ajudar tothom", "val la pena
+    comprovar"). Does it read naturally? Is "Alguns potser ja són complets" right for
+    places that may already be fully booked?
+    **Answer:**
+
 ## All texts
 
 Lorem-ipsum placeholders and fixed values (names, address, map link) are left out.
@@ -110,9 +137,20 @@ Lorem-ipsum placeholders and fixed values (names, address, map link) are left ou
 | `eventDetails.schedule.party.name` | Party | Soirée dansante | Festa i ball |
 | `eventDetails.schedule.party.time` | 10:00 PM | 22h00 | 22.00 h |
 | `accommodations.title` | Accommodations | Hébergements | Allotjaments |
-| `accommodations.options.hotel.category` | Hotel | Hôtel | Hotel |
-| `accommodations.options.guesthouse.category` | Guesthouse | Chambres d'hôtes | Casa d'hostes |
-| `accommodations.options.camping.category` | Camping | Camping | Càmping |
+| `accommodations.description` | Here are a few addresses in and around Fuilla, gathered to help everyone find a place to stay. They're meant as a starting point: we're not handling bookings, which are made directly with each place. Some may already be fully booked, so it's best to check availability for the wedding weekend and book early. | Voici quelques adresses à Fuilla et dans les environs, rassemblées pour aider chacun à trouver où dormir. Elles sont à prendre comme un point de départ : nous ne nous chargeons pas des réservations, qui se font directement auprès de chaque hébergement. Certains sont peut-être déjà complets, mieux vaut donc vérifier les disponibilités pour le week-end du mariage et réserver tôt. | Aquí hi ha algunes adreces a Fuilla i als voltants, recollides per ajudar tothom a trobar on dormir. Són un punt de partida: no ens encarreguem de les reserves, que es fan directament amb cada allotjament. Alguns potser ja són complets, així que val la pena comprovar la disponibilitat per al cap de setmana del casament i reservar aviat. |
+| `accommodations.types.camping` | Campsite | Camping | Càmping |
+| `accommodations.types.gite` | Holiday cottage | Gîte | Casa rural |
+| `accommodations.types.guesthouse` | Guesthouse | Chambres d'hôtes | Casa d'hostes |
+| `accommodations.types.hotel` | Hotel | Hôtel | Hotel |
+| `accommodations.travelTime.inFuilla` | In Fuilla | À Fuilla | A Fuilla |
+| `accommodations.travelTime.range` | {{min}}–{{max}} min away | À {{min}}–{{max}} min | A {{min}}–{{max}} min |
+| `accommodations.view.label` | Accommodation display | Affichage des hébergements | Visualització dels allotjaments |
+| `accommodations.view.byDistance` | By distance | Par distance | Per distància |
+| `accommodations.view.byType` | By type | Par type | Per tipus |
+| `accommodations.websiteLink` | Visit website | Voir le site | Veure el web |
+| `accommodations.websiteLinkLabel` | Visit the {{name}} website (opens in a new tab) | Voir le site de {{name}} (nouvel onglet) | Veure el web de {{name}} (s’obre en una pestanya nova) |
+| `accommodations.mapLink` | See on Google Maps | Voir sur Google Maps | Veure a Google Maps |
+| `accommodations.mapLinkLabel` | View {{name}} on Google Maps (opens in a new tab) | Voir {{name}} sur Google Maps (nouvel onglet) | Veure {{name}} a Google Maps (s’obre en una pestanya nova) |
 | `dressCode.title` | Dress Code | Dress code | Codi de vestimenta |
 | `dressCode.doList.0` | Lorem ipsum cocktail attire | Lorem ipsum tenue de cocktail | Lorem ipsum vestit de còctel |
 | `dressCode.doList.1` | Dolor sit amet pastel or earth tones | Dolor sit amet tons pastel ou couleurs terre | Dolor sit amet tons pastel o colors terrosos |

@@ -7,7 +7,7 @@
 }
 
 .section-inner {
-  max-width: 900px;
+  max-width: theme.$max-content-width;
   margin-inline: auto;
   text-align: center;
 }
@@ -22,52 +22,195 @@
 
 .description {
   max-width: 640px;
-  margin: 0 auto 56px;
+  margin: 0 auto theme.$spacing-lg;
   line-height: 1.7;
   font-size: 1.15rem;
 }
 
-.cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 32px;
+// Segmented control switching between the "by distance" and "by type" views.
+.view-switch {
+  display: inline-flex;
+  margin-bottom: theme.$spacing-lg;
+  border: 1px solid theme.$color-ink;
+  border-radius: 999px;
+  overflow: hidden;
+
+  button {
+    padding: theme.$spacing-xs theme.$spacing-md;
+    border: 0;
+    background: transparent;
+    color: theme.$color-ink;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      background: theme.$color-ink;
+      color: theme.$color-cream;
+    }
+
+    &:focus-visible {
+      outline: 2px solid theme.$color-berry;
+      outline-offset: -4px;
+    }
+  }
 }
 
+.group + .group {
+  margin-top: theme.$spacing-xl;
+}
+
+.group-title {
+  font-family: theme.$font-family-heading;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: theme.$color-ink;
+  margin: 0 0 theme.$spacing-md;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: theme.$spacing-md;
+}
+
+// Horizontal card modelled on Google Maps link previews: photo left, details right.
 .card {
-  flex: 1 1 280px;
-  max-width: 340px;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  overflow: hidden;
   text-align: left;
   background: theme.$color-surface;
   border-radius: 20px;
-  padding: 32px;
   box-shadow: 0 12px 30px oklch(0.2 0.05 155 / 8%);
   transition: transform 0.2s ease;
 
   &:hover {
     transform: translateY(-6px);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+
+  // Phones: photo on top as a banner.
+  @media (max-width: theme.$breakpoint-mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// The photo is taken out of the flow so the details (or the 16:9 ratio on phones) set the height.
+.card-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: theme.$color-sage;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: theme.$breakpoint-mobile) {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.card-placeholder {
+  width: 3rem;
+  fill: none;
+  stroke: theme.$color-ink;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.4;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: theme.$spacing-md;
+  color: theme.$color-text-muted;
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+  }
 }
 
 .card-category {
-  display: block;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   font-size: 0.7rem;
   font-weight: 600;
   color: theme.$color-berry;
-  margin: 0 0 10px;
+}
+
+.card-type + .card-type::before {
+  content: ' · ';
 }
 
 .card-title {
   font-family: theme.$font-family-heading;
   font-weight: 600;
   font-size: 1.2rem;
-  margin: 0 0 12px;
+  color: theme.$color-text;
+  margin: 0;
 }
 
-.card-description {
-  color: theme.$color-text-muted;
-  line-height: 1.7;
-  margin: 0;
+.card-address span {
+  display: block;
+}
+
+.card-body a {
+  color: inherit;
+  text-underline-offset: 3px;
+
+  &:hover,
+  &:focus-visible {
+    color: theme.$color-berry;
+  }
+}
+
+// Main action: pill-shaped Google Maps link.
+.card-body .card-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: theme.$spacing-xs;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: theme.$color-berry;
+  color: theme.$color-cream;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    background: theme.$color-berry-dark;
+    color: theme.$color-cream;
+  }
+
+  svg {
+    width: 1.1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+}
+
+.card-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px theme.$spacing-sm;
+  font-size: 0.95rem;
 }
