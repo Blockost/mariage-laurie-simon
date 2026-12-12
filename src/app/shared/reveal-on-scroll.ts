@@ -1,6 +1,12 @@
 import { afterNextRender, Directive, DestroyRef, ElementRef, inject, signal } from '@angular/core';
 
-const REVEAL_THRESHOLD = 0.15;
+/**
+ * Shrinks the observer's viewport from the bottom, so an element is revealed once its top edge
+ * rises past 85% of the screen height. Measured against the viewport rather than with a ratio
+ * `threshold`, so it also works for sections much taller than the screen (a 15% threshold could
+ * never be reached by a section more than ~6.7 screens tall, e.g. accommodations on phones).
+ */
+const REVEAL_ROOT_MARGIN = '0px 0px -15% 0px';
 
 /**
  * Fades and slides its host element in the first time it scrolls into view.
@@ -38,7 +44,7 @@ export class RevealOnScroll {
             observer.unobserve(elementRef.nativeElement);
           }
         },
-        { threshold: REVEAL_THRESHOLD },
+        { threshold: 0, rootMargin: REVEAL_ROOT_MARGIN },
       );
       observer.observe(elementRef.nativeElement);
       destroyRef.onDestroy(() => observer.disconnect());

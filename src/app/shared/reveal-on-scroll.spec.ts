@@ -19,7 +19,10 @@ class MockIntersectionObserver implements IntersectionObserver {
   readonly unobserve = vi.fn();
   readonly disconnect = vi.fn();
 
-  constructor(private readonly callback: IntersectionObserverCallback) {
+  constructor(
+    private readonly callback: IntersectionObserverCallback,
+    readonly options?: IntersectionObserverInit,
+  ) {
     MockIntersectionObserver.instances.push(this);
   }
 
@@ -65,7 +68,15 @@ describe('RevealOnScroll', () => {
     expect(fixture.nativeElement.querySelector('div').classList.contains('is-revealed')).toBe(false);
   });
 
-  it('should reveal and unobserve once intersecting past the threshold', async () => {
+  it('should trigger on viewport position rather than on a share of its own height', async () => {
+    await fixture.whenStable();
+    const { options } = MockIntersectionObserver.instances[0];
+
+    expect(options?.threshold ?? 0).toBe(0);
+    expect(options?.rootMargin).toBe('0px 0px -15% 0px');
+  });
+
+  it('should reveal and unobserve once intersecting', async () => {
     await fixture.whenStable();
     const observer = MockIntersectionObserver.instances[0];
     observer.trigger(true);
