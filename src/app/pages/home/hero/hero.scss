@@ -39,7 +39,7 @@
   width: 420px;
   height: 420px;
   border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
-  background: radial-gradient(circle at 35% 35%, color.change(theme.$color-berry, $alpha: 0.5), transparent 70%);
+  background: radial-gradient(circle at 35% 35%, color.change(theme.$color-sage, $alpha: 0.5), transparent 70%);
   filter: blur(20px);
 
   @media (prefers-reduced-motion: no-preference) {

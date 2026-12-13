@@ -3,7 +3,7 @@
 .accommodations-section {
   position: relative;
   padding: theme.$spacing-2xl theme.$spacing-md;
-  background: theme.$color-sage;
+  background: theme.$color-sage-light;
 }
 
 .section-inner {
@@ -41,7 +41,6 @@
     background: transparent;
     color: theme.$color-ink;
     font: inherit;
-    font-weight: 600;
     cursor: pointer;
 
     &[aria-pressed='true'] {
@@ -50,7 +49,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid theme.$color-berry;
+      outline: 2px solid currentColor;
       outline-offset: -4px;
     }
   }
@@ -108,7 +107,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  background: theme.$color-sage;
+  background: theme.$color-sage-light;
 
   img {
     position: absolute;
@@ -152,7 +151,7 @@
   letter-spacing: 0.15em;
   font-size: 0.7rem;
   font-weight: 600;
-  color: theme.$color-berry;
+  color: theme.$color-sage;
 }
 
 .card-type + .card-type::before {
@@ -173,7 +172,7 @@
 
   &:hover,
   &:focus-visible {
-    color: theme.$color-berry;
+    color: theme.$color-sage;
   }
 }
 
@@ -185,14 +184,13 @@
   margin-top: theme.$spacing-xs;
   padding: 6px 14px;
   border-radius: 999px;
-  background: theme.$color-berry;
+  background: theme.$color-sage;
   color: theme.$color-cream;
-  font-weight: 600;
   text-decoration: none;
 
   &:hover,
   &:focus-visible {
-    background: theme.$color-berry-dark;
+    background: theme.$color-ink;
     color: theme.$color-cream;
   }
 

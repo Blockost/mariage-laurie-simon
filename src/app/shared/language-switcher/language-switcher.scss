@@ -14,7 +14,6 @@
   align-items: center;
   gap: theme.$spacing-xs;
   font-family: theme.$font-family-heading;
-  font-weight: 600;
   font-size: 1rem;
   background: none;
   border: none;
@@ -75,6 +74,6 @@
   &:hover,
   &[aria-selected='true'] {
     background: oklch(0.2 0.05 155 / 8%);
-    color: theme.$color-berry;
+    color: theme.$color-sage;
   }
 }

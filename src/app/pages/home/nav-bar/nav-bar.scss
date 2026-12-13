@@ -106,7 +106,7 @@ $nav-bg-scrolled: color.change(theme.$color-ink, $alpha: 0.96);
   width: 220px;
   height: 220px;
   border-radius: 38% 62% 65% 35% / 45% 40% 60% 55%;
-  background: radial-gradient(circle at 30% 30%, color.change(theme.$color-berry, $alpha: 0.55), transparent 70%);
+  background: radial-gradient(circle at 30% 30%, color.change(theme.$color-sage, $alpha: 0.55), transparent 70%);
   filter: blur(10px);
   z-index: 0;
 

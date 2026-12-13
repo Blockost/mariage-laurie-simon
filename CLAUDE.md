@@ -62,7 +62,7 @@ public/
 
 ## Styling
 
-- Always use tokens from `src/styles/_theme.scss` (`@use '../../styles/theme'` with the right relative depth → `theme.$color-berry`, `theme.$spacing-md`, `theme.$breakpoint-mobile`, …) rather than hardcoded colors, fonts, spacing or z-indexes. Palette is literal OKLCH values from the approved design ("forest": ink/berry/gold/cream/sage).
+- Always use tokens from `src/styles/_theme.scss` (`@use '../../styles/theme'` with the right relative depth → `theme.$color-sage`, `theme.$spacing-md`, `theme.$breakpoint-mobile`, …) rather than hardcoded colors, fonts, spacing or z-indexes. Palette is literal OKLCH values from the approved design ("forest": ink/sage/gold/cream). Primary accent is sage `#8d9f88` (`$color-sage`) — buttons are sage with cream text (low contrast, 2.6:1, but tested and approved by the user).
 - Fonts: headings `Cinzel`, script accents `PinyonScript`, body `Glacial Indifference` — via `theme.$font-family-*`.
 - Mobile breakpoint is `550px` (`theme.$breakpoint-mobile`).
 - Respect `prefers-reduced-motion` for any new animation (as `RevealOnScroll` and `styles.scss` do).
