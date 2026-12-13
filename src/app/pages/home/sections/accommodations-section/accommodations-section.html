@@ -52,7 +52,6 @@
           alt=""
           loading="lazy"
           decoding="async"
-          referrerpolicy="no-referrer"
         />
       } @else {
         <svg class="card-placeholder" viewBox="0 0 24 24" aria-hidden="true">
@@ -72,18 +71,9 @@
       } @else {
         <h3 class="card-title">{{ card.name }}</h3>
       }
-      <p class="card-address">
-        @if (card.street) {
-          <span>{{ card.street }}</span>
-        }
-        <span>{{ card.townLine }}</span>
-      </p>
+      <p class="card-address">{{ card.address }}</p>
       <p class="card-travel-time">
-        @if (card.travelMinutes; as minutes) {
-          {{ content.travelTime.range | translate: minutes }}
-        } @else {
-          {{ content.travelTime.inFuilla | translate }}
-        }
+        {{ content.travelTime | translate: { minutes: card.travelMinutes } }}
       </p>
 
       <a

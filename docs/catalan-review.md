@@ -89,9 +89,9 @@ the table at the end.
     lloguer* be better? (Shown as a category label on each accommodation card.)
     **Answer:**
 
-18. **"A {{min}}–{{max}} min"** / **"A Fuilla"** (French *À 5–15 min* / *À Fuilla*): the
-    estimated travel time from each accommodation to the venue. Is "A 5–15 min" natural,
-    or would "A 5–15 min en cotxe" / "5–15 min de trajecte" be better?
+18. **"A {{minutes}} min"** (French *À 10 min*): the estimated driving time from each
+    accommodation to the venue. Is "A 10 min" natural, or would "A 10 min en cotxe" /
+    "10 min de trajecte" be better?
     **Answer:**
 
 19. **"Visualització dels allotjaments"**, **"Per distància"**, **"Per tipus"**: two
@@ -142,8 +142,7 @@ Lorem-ipsum placeholders and fixed values (names, address, map link) are left ou
 | `accommodations.types.gite` | Holiday cottage | Gîte | Casa rural |
 | `accommodations.types.guesthouse` | Guesthouse | Chambres d'hôtes | Casa d'hostes |
 | `accommodations.types.hotel` | Hotel | Hôtel | Hotel |
-| `accommodations.travelTime.inFuilla` | In Fuilla | À Fuilla | A Fuilla |
-| `accommodations.travelTime.range` | {{min}}–{{max}} min away | À {{min}}–{{max}} min | A {{min}}–{{max}} min |
+| `accommodations.travelTime` | {{minutes}} min away | À {{minutes}} min | A {{minutes}} min |
 | `accommodations.view.label` | Accommodation display | Affichage des hébergements | Visualització dels allotjaments |
 | `accommodations.view.byDistance` | By distance | Par distance | Per distància |
 | `accommodations.view.byType` | By type | Par type | Per tipus |

@@ -64,7 +64,7 @@ describe('AccommodationsSection', () => {
     const rotja = card('Camping Le Rotja');
     const hrefs = [...rotja.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual([
-      'https://www.google.com/maps/search/?api=1&query=6%20chemin%20de%20la%20Mouill%C3%A8re%2C%20Fuilla',
+      'https://maps.app.goo.gl/PXuRKvNE774s3Lou8',
       'tel:+33468965275',
       'https://www.camping-lerotja.com',
     ]);
@@ -72,33 +72,26 @@ describe('AccommodationsSection', () => {
       HOME_CONTENT.accommodations.mapLink,
     );
     expect(rotja.querySelector('.card-travel-time')?.textContent?.trim()).toBe(
-      HOME_CONTENT.accommodations.travelTime.inFuilla,
+      HOME_CONTENT.accommodations.travelTime,
     );
 
     expect(card('Domaine de Cercet').querySelectorAll('a').length).toBe(2);
-    expect(card('L’Ancienne Poste').querySelector('a[href^="tel:"]')).toBeNull();
+    expect(card('Nature et vallon').querySelector('a[href^="tel:"]')).toBeNull();
     expect(card('Camping Mas de Lastourg').querySelector('a')?.getAttribute('href')).toBe(
       'https://maps.app.goo.gl/cmL5dSVvLQ4Cnek9A',
     );
   });
 
-  it('shows the street and the postcode + town on separate lines', () => {
-    const lines = [...card('Camping Las Closes').querySelectorAll('.card-address span')];
-    expect(lines.map((l) => l.textContent?.trim())).toEqual([
-      'Route de Fillols',
-      '66820 Corneilla-de-Conflent',
-    ]);
+  it('shows the address on one line', () => {
+    expect(card('Camping Las Closes').querySelector('.card-address')?.textContent?.trim()).toBe(
+      'Route de Fillols, 66820 Corneilla-de-Conflent',
+    );
   });
 
-  it('shows the photo as a decorative image, or a placeholder when there is none', () => {
+  it('shows the local photo as a decorative image', () => {
     const img = card('Camping Las Closes').querySelector('.card-media img');
-    expect(img?.getAttribute('src')).toBe(
-      ACCOMMODATIONS.find((a) => a.name === 'Camping Las Closes')?.photoUrl,
-    );
+    expect(img?.getAttribute('src')).toBe('images/accommodations/camping-las-closes.jpg');
     expect(img?.getAttribute('alt')).toBe('');
-
-    const rotja = card('Camping Le Rotja');
-    expect(rotja.querySelector('.card-media img')).toBeNull();
-    expect(rotja.querySelector('.card-placeholder')?.getAttribute('aria-hidden')).toBe('true');
+    expect(card('Camping Las Closes').querySelector('.card-placeholder')).toBeNull();
   });
 });

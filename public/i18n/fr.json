@@ -55,10 +55,7 @@
       "guesthouse": "Chambres d'hôtes",
       "hotel": "Hôtel"
     },
-    "travelTime": {
-      "inFuilla": "À Fuilla",
-      "range": "À {{min}}–{{max}} min"
-    },
+    "travelTime": "À {{minutes}} min",
     "view": {
       "label": "Affichage des hébergements",
       "byDistance": "Par distance",

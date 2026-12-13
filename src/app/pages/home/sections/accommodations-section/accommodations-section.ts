@@ -9,7 +9,6 @@ import {
   mapUrl,
   phoneHref,
   sortByDistance,
-  townLine,
 } from '../../../../content/accommodations';
 import { HOME_CONTENT } from '../../../../content/home-content';
 import { RevealOnScroll } from '../../../../shared/reveal-on-scroll';
@@ -21,8 +20,6 @@ export type AccommodationsView = 'distance' | 'type';
 export interface AccommodationCard extends Accommodation {
   /** Translation keys of the type labels, in `types` order. */
   typeLabels: string[];
-  /** Second address line (`postcode town`). */
-  townLine: string;
   mapUrl: string;
   phoneHref?: string;
 }
@@ -61,7 +58,6 @@ function toCard(accommodation: Accommodation): AccommodationCard {
   return {
     ...accommodation,
     typeLabels: accommodation.types.map((type) => HOME_CONTENT.accommodations.types[type]),
-    townLine: townLine(accommodation),
     mapUrl: mapUrl(accommodation),
     phoneHref: accommodation.phone ? phoneHref(accommodation.phone) : undefined,
   };

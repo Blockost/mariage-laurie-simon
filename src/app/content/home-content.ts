@@ -38,10 +38,7 @@ export interface HomeContent {
     title: string;
     description: string;
     types: Record<AccommodationType, string>;
-    travelTime: {
-      inFuilla: string;
-      range: string;
-    };
+    travelTime: string;
     view: {
       label: string;
       byDistance: string;
@@ -134,10 +131,7 @@ export const HOME_CONTENT: HomeContent = {
       guesthouse: 'accommodations.types.guesthouse',
       hotel: 'accommodations.types.hotel',
     },
-    travelTime: {
-      inFuilla: 'accommodations.travelTime.inFuilla',
-      range: 'accommodations.travelTime.range',
-    },
+    travelTime: 'accommodations.travelTime',
     view: {
       label: 'accommodations.view.label',
       byDistance: 'accommodations.view.byDistance',

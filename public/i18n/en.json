@@ -55,10 +55,7 @@
       "guesthouse": "Guesthouse",
       "hotel": "Hotel"
     },
-    "travelTime": {
-      "inFuilla": "In Fuilla",
-      "range": "{{min}}–{{max}} min away"
-    },
+    "travelTime": "{{minutes}} min away",
     "view": {
       "label": "Accommodation display",
       "byDistance": "By distance",

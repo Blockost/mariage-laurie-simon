@@ -55,10 +55,7 @@
       "guesthouse": "Casa d'hostes",
       "hotel": "Hotel"
     },
-    "travelTime": {
-      "inFuilla": "A Fuilla",
-      "range": "A {{min}}–{{max}} min"
-    },
+    "travelTime": "A {{minutes}} min",
     "view": {
       "label": "Visualització dels allotjaments",
       "byDistance": "Per distància",
