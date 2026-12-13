@@ -79,9 +79,9 @@
     "avoidTitle": "Què evitar"
   },
   "gift": {
-    "title": "Llista de noces",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    "registryNote": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor."
+    "navLabel": "Llista de noces",
+    "title": "La vostra presència és, de debò, el millor regal que podríem desitjar.",
+    "description": "Però si us ve de gust fer-nos un petit detall, hem preparat una petita llista de noces amb algunes de les coses que més il·lusió ens fan. I si preferiu fer-nos costat en els nostres primers passos com a casats, una aportació al nostre futur significaria molt per a nosaltres. Gràcies per formar part d’aquest moment tan important amb nosaltres."
   },
   "faq": {
     "title": "Preguntes freqüents",

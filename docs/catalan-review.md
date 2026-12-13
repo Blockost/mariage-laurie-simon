@@ -111,6 +111,14 @@ the table at the end.
     places that may already be fully booked?
     **Answer:**
 
+22. **Gift section** (`gift.title`, `gift.description`): the English is warm and a little
+    informal ("if you feel called to give a little something"). Is "La vostra presència és,
+    de debò, el millor regal que podríem desitjar" natural? Do "si us ve de gust fer-nos un
+    petit detall", "les coses que més il·lusió ens fan", "fer-nos costat en els nostres
+    primers passos com a casats" and "una aportació al nostre futur" keep that tone? Guests
+    are addressed as *vosaltres* (plural) here: is that right?
+    **Answer:**
+
 ## All texts
 
 Lorem-ipsum placeholders and fixed values (names, address, map link) are left out.
@@ -158,7 +166,9 @@ Lorem-ipsum placeholders and fixed values (names, address, map link) are left ou
 | `dressCode.avoidList.1` | Jeans or sneakers | Jean ou baskets | Texans o sabatilles esportives |
 | `dressCode.wearTitle` | What to Wear | À porter | Què portar |
 | `dressCode.avoidTitle` | What to Avoid | À éviter | Què evitar |
-| `gift.title` | Wedding Gift | Liste de mariage | Llista de noces |
+| `gift.navLabel` | Wedding Gift | Liste de mariage | Llista de noces |
+| `gift.title` | Your presence is truly the best gift we could ask for. | Votre présence est vraiment le plus beau cadeau que nous puissions espérer. | La vostra presència és, de debò, el millor regal que podríem desitjar. |
+| `gift.description` | But if you feel called to give a little something, we’ve put together a small registry with some of our most wished-for items. Alternatively, if you prefer to support us as we begin our married life, a contribution to our future would mean so much. Thank you for being part of this milestone with us. | Mais si le cœur vous en dit, nous avons préparé une petite liste de mariage avec quelques-unes de nos plus grandes envies. Et si vous préférez nous soutenir dans nos premiers pas de jeunes mariés, une participation à notre avenir nous toucherait énormément. Merci de faire partie de cette étape si importante avec nous. | Però si us ve de gust fer-nos un petit detall, hem preparat una petita llista de noces amb algunes de les coses que més il·lusió ens fan. I si preferiu fer-nos costat en els nostres primers passos com a casats, una aportació al nostre futur significaria molt per a nosaltres. Gràcies per formar part d’aquest moment tan important amb nosaltres. |
 | `faq.title` | FAQ | FAQ | Preguntes freqüents |
 | `faq.items.plusOne.title` | Can I bring a plus-one? | Puis-je venir accompagné(e) ? | Puc venir amb acompanyant? |
 | `faq.items.children.title` | Are children welcome at the wedding? | Les enfants sont-ils les bienvenus ? | Els infants són benvinguts al casament? |

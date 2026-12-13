@@ -58,9 +58,9 @@ export interface HomeContent {
     avoidTitle: string;
   };
   gift: {
+    navLabel: string;
     title: string;
     description: string;
-    registryNote: string;
   };
   faq: {
     title: string;
@@ -151,9 +151,9 @@ export const HOME_CONTENT: HomeContent = {
     avoidTitle: 'dressCode.avoidTitle',
   },
   gift: {
+    navLabel: 'gift.navLabel',
     title: 'gift.title',
     description: 'gift.description',
-    registryNote: 'gift.registryNote',
   },
   faq: {
     title: 'faq.title',

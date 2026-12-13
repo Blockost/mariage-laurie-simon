@@ -79,9 +79,9 @@
     "avoidTitle": "What to Avoid"
   },
   "gift": {
-    "title": "Wedding Gift",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    "registryNote": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor."
+    "navLabel": "Wedding Gift",
+    "title": "Your presence is truly the best gift we could ask for",
+    "description": "But if you feel called to give a little something, we’ve put together a small registry with some of our most wished-for items. Alternatively, if you prefer to support us as we begin our married life, a contribution to our future would mean so much. Thank you for being part of this milestone with us."
   },
   "faq": {
     "title": "FAQ",

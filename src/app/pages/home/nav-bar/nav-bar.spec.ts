@@ -56,7 +56,7 @@ describe('NavBar', () => {
       HOME_CONTENT.eventDetails.title,
       HOME_CONTENT.accommodations.title,
       HOME_CONTENT.dressCode.title,
-      HOME_CONTENT.gift.title,
+      HOME_CONTENT.gift.navLabel,
       HOME_CONTENT.faq.title,
     ]);
   });

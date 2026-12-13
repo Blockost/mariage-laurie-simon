@@ -74,14 +74,17 @@
       "Dolor sit amet tons pastel ou couleurs terre",
       "Consectetur adipiscing chaussures confortables"
     ],
-    "avoidList": ["Blanc ou ivoire (réservés à la mariée)", "Jean ou baskets"],
+    "avoidList": [
+      "Blanc ou ivoire (réservés à la mariée)",
+      "Jean ou baskets"
+    ],
     "wearTitle": "À porter",
     "avoidTitle": "À éviter"
   },
   "gift": {
-    "title": "Liste de mariage",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    "registryNote": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor."
+    "navLabel": "Liste de mariage",
+    "title": "Votre présence est vraiment le plus beau cadeau que nous puissions espérer.",
+    "description": "Mais si le cœur vous en dit, nous avons préparé une petite liste de mariage avec quelques-unes de nos plus grandes envies. Et si vous préférez nous soutenir financièrement dans nos premiers pas de jeunes mariés, une participation à notre cagnotte nous toucherait énormément. Merci de faire partie de cette étape si importante avec nous."
   },
   "faq": {
     "title": "FAQ",
