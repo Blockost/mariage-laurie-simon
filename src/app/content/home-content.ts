@@ -151,6 +151,10 @@ export const HOME_CONTENT: HomeContent = {
   faq: {
     title: 'faq.title',
     items: [
+      {
+        title: 'faq.items.weddingGift.title',
+        content: ['faq.items.weddingGift.content.0', 'faq.items.weddingGift.content.1'],
+      },
       { title: 'faq.items.plusOne.title', content: 'faq.items.plusOne.content' },
       { title: 'faq.items.children.title', content: 'faq.items.children.content' },
       { title: 'faq.items.rsvp.title', content: 'faq.items.rsvp.content' },
@@ -160,10 +164,6 @@ export const HOME_CONTENT: HomeContent = {
       },
       { title: 'faq.items.parking.title', content: 'faq.items.parking.content' },
       { title: 'faq.items.photos.title', content: 'faq.items.photos.content' },
-      {
-        title: 'faq.items.weddingGift.title',
-        content: ['faq.items.weddingGift.content.0', 'faq.items.weddingGift.content.1'],
-      },
     ],
   },
   comingSoon: {
