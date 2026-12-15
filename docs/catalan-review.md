@@ -154,7 +154,7 @@ the table at the end.
     (`faq.items.plusOne.content`, French *Les accompagnants ont déjà été comptés lors de
     l'envoi des faire-parts*): is *invitació* right for the French *faire-part* (printed
     wedding announcement), or would *participació de casament* be more usual? Is "aviseu-nos
-    com més aviat millor" natural (also used in the dietary restrictions answer)?
+    com més aviat millor" natural?
     **Answer:**
 
 27. **Children FAQ answer** (`faq.items.children.content`): "els bessons Emy i Gabriel"
@@ -170,7 +170,8 @@ the table at the end.
 
 29. **Dietary restrictions FAQ answer** (`faq.items.dietaryRestrictions.content`): *menú
     omnívor* (as opposed to vegetarian): natural, or would *menú clàssic* / *menú amb carn* be
-    better? Is *p. ex.* the right abbreviation?
+    better? Is *p. ex.* the right abbreviation? Is "indiqueu-nos-ho al formulari" (French
+    *merci de nous l'indiquer dans le formulaire*) natural?
     **Answer:**
 
 30. **Parking FAQ answer** (`faq.items.parking.content`): "a prop de l'ajuntament de Fuilla"
@@ -238,7 +239,7 @@ Lorem-ipsum placeholders and fixed values (names, address, map link) are left ou
 | `faq.items.rsvp.title` | What's the best way to RSVP, and by when? | Comment confirmer ma présence, et avant quelle date ? | Com puc confirmar l'assistència, i fins quan? |
 | `faq.items.rsvp.content` | You should have received a wedding invitation with a link to a Google Forms form. Either way, you can use this link to RSVP: <a href="https://forms.gle/vCCAnLdwyc31Q94t8" target="_blank" rel="noopener noreferrer">Formulaire mariage Laurie & Simon - juillet 2027 🤍</a>. | Vous devriez avoir reçu un faire-part de mariage avec un lien vers un formulaire Google Forms. Dans tous les cas, vous pouvez utiliser ce lien pour confirmer votre présence : <a href="https://forms.gle/vCCAnLdwyc31Q94t8" target="_blank" rel="noopener noreferrer">Formulaire mariage Laurie & Simon - juillet 2027 🤍</a>. | Hauríeu d'haver rebut una invitació de casament amb un enllaç a un formulari de Google Forms. En qualsevol cas, podeu fer servir aquest enllaç per confirmar la vostra assistència: <a href="https://forms.gle/vCCAnLdwyc31Q94t8" target="_blank" rel="noopener noreferrer">Formulaire mariage Laurie & Simon - juillet 2027 🤍</a>. |
 | `faq.items.dietaryRestrictions.title` | Will there be options for dietary restrictions? | Y aura-t-il des options pour les régimes alimentaires particuliers ? | Hi haurà opcions per a dietes especials o restriccions alimentàries? |
-| `faq.items.dietaryRestrictions.content` | We offer two menu options: an omnivore menu and a vegetarian menu. If you have more specific dietary restrictions (e.g. gluten intolerance, allergies, etc.), please let us know as soon as possible! | Nous proposons deux choix de menu : un menu omnivore et un menu végétarien. Si vous avez des restrictions alimentaires plus précises (p. ex. intolérance au gluten, allergies, etc.), merci de nous prévenir au plus vite ! | Oferim dos menús: un menú omnívor i un menú vegetarià. Si teniu restriccions alimentàries més concretes (p. ex. intolerància al gluten, al·lèrgies, etc.), aviseu-nos com més aviat millor! |
+| `faq.items.dietaryRestrictions.content` | We offer two menu options: an omnivore menu and a vegetarian menu. If you have more specific dietary restrictions (e.g. gluten intolerance, allergies, etc.), please let us know in the form. | Nous proposons deux choix de menu : un menu omnivore et un menu végétarien. Si vous avez des restrictions alimentaires plus précises (p. ex. intolérance au gluten, allergies, etc.), merci de nous l'indiquer dans le formulaire. | Oferim dos menús: un menú omnívor i un menú vegetarià. Si teniu restriccions alimentàries més concretes (p. ex. intolerància al gluten, al·lèrgies, etc.), indiqueu-nos-ho al formulari. |
 | `faq.items.parking.title` | Is there parking available near the venue? | Y a-t-il un parking à proximité du lieu ? | Hi ha aparcament a prop del lloc? |
 | `faq.items.parking.content` | There is a large parking lot near the Fuilla town hall. | Il y a un grand parking proche de la mairie de Fuilla. | Hi ha un gran aparcament a prop de l'ajuntament de Fuilla. |
 | `faq.items.photos.title` | Can I take photos during the ceremony? | Puis-je prendre des photos pendant la cérémonie ? | Puc fer fotos durant la cerimònia? |
