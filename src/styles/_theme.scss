@@ -81,9 +81,9 @@ $section-surfaces: (
     text: $color-text-muted,
   ),
   'faq': (
-    background: $color-background,
-    title: $color-ink,
-    text: $color-text-muted,
+    background: $color-ink,
+    title: $color-cream,
+    text: color.change($color-cream, $alpha: 0.8),
   ),
 );
 
