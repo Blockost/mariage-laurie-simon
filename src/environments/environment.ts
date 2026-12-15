@@ -10,9 +10,9 @@ import type { Environment } from './environment.model';
 export const environment = {
   sections: {
     location: 'visible',
-    'event-details': 'visible',
+    'event-details': 'coming-soon',
     accommodations: 'visible',
-    'dress-code': 'visible',
+    'dress-code': 'coming-soon',
     faq: 'visible',
   },
 } satisfies Environment;
