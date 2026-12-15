@@ -133,6 +133,22 @@ the table at the end.
     *regal de noces* right here, or *regal de casament*?
     **Answer:**
 
+25. **Location description** (`location.description`): a short, warm text about the
+    village. Several doubts:
+    - **Place names**: I kept the French "Fuilla" (as in the address) but used the Catalan
+      "Canigó". Should it be "Fullà" in the Catalan text, for consistency?
+    - **"vetllat pel majestuós Canigó"** (French *veillé par le majestueux Canigou*,
+      "watched over by"): natural, or would *sota la mirada del Canigó* / *als peus del
+      Canigó* sound better?
+    - **"el cim llegendari cantat pels poetes"** (a nod to Verdaguer's *Canigó*): does it
+      read well?
+    - **"hem escollit amb tota naturalitat"** (French *c'est tout naturellement que nous
+      avons choisi*): natural, or would *ha estat ben natural escollir…* be better?
+    - **"Esperem que us toqui el cor tant com ens l'ha tocat a nosaltres"** (French *Nous
+      espérons qu'il vous touchera autant qu'il nous a touchés*): is the pronoun use
+      right, and does it sound natural?
+    **Answer:**
+
 ## All texts
 
 Lorem-ipsum placeholders and fixed values (names, address, map link) are left out.
@@ -147,6 +163,7 @@ Lorem-ipsum placeholders and fixed values (names, address, map link) are left ou
 | `nav.availableLanguages` | Available languages | Langues disponibles | Idiomes disponibles |
 | `couple.weddingDate` | July 17, 2027 | 17 juillet 2027 | 17 de juliol de 2027 |
 | `location.title` | Location | Lieu | Lloc |
+| `location.description` | Nestled in the Rotja valley, in the heart of the Conflent, Fuilla is a peaceful Catalan village of some 400 inhabitants, watched over by the majestic Canigou, the legendary peak sung by poets. Having spent many happy moments in this valley, choosing this wonderful place for our wedding came naturally to us. We hope it will touch your heart as it touched ours. | Niché dans la vallée de la Rotja, au cœur du Conflent, Fuilla est un paisible village catalan d'environ 400 habitants, veillé par le majestueux Canigou, sommet légendaire chanté par les poètes. Après y avoir passé de nombreux moments heureux, c'est tout naturellement que nous avons choisi ce lieu merveilleux pour célébrer notre mariage. Nous espérons qu'il vous touchera autant qu'il nous a touchés. | Situat a la vall de la Rotja, al cor del Conflent, Fuilla és un tranquil poble català d'uns 400 habitants, vetllat pel majestuós Canigó, el cim llegendari cantat pels poetes. Després d'haver-hi passat molts moments feliços, hem escollit amb tota naturalitat aquest indret meravellós per celebrar el nostre casament. Esperem que us toqui el cor tant com ens l'ha tocat a nosaltres. |
 | `location.directionsLabel` | Get Directions | Itinéraire | Com arribar-hi |
 | `eventDetails.title` | Event Details | Programme | Programa |
 | `eventDetails.date` | Saturday, July 17, 2027 | Samedi 17 juillet 2027 | Dissabte, 17 de juliol de 2027 |
