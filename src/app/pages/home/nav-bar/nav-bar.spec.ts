@@ -121,7 +121,6 @@ describe('NavBar', () => {
 
       expect(component['isDrawerOpen']()).toBe(true);
       expect(drawer()).not.toBeNull();
-      expect(drawer()?.querySelector('.drawer-blob')).not.toBeNull();
       expect(menuToggle().getAttribute('aria-expanded')).toBe('true');
       expect(document.body.style.overflow).toBe('hidden');
     });

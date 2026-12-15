@@ -91,7 +91,6 @@ $nav-bg-scrolled: color.change(theme.$color-ink, $alpha: 0.96);
     z-index: theme.$z-index-drawer;
     background: theme.$color-ink;
     padding: theme.$spacing-lg;
-    overflow: hidden;
   }
 
   @media (#{$mobile-breakpoint-query}) and (prefers-reduced-motion: no-preference) {
@@ -99,32 +98,12 @@ $nav-bg-scrolled: color.change(theme.$color-ink, $alpha: 0.96);
   }
 }
 
-.drawer-blob {
-  position: absolute;
-  top: -60px;
-  right: -60px;
-  width: 220px;
-  height: 220px;
-  border-radius: 38% 62% 65% 35% / 45% 40% 60% 55%;
-  background: radial-gradient(circle at 30% 30%, color.change(theme.$color-sage, $alpha: 0.55), transparent 70%);
-  filter: blur(10px);
-  z-index: 0;
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: floatBlobModerate 12s ease-in-out infinite;
-  }
-}
-
 .drawer-close {
-  position: relative;
-  z-index: 1;
   align-self: flex-end;
   margin-block-end: theme.$spacing-lg;
 }
 
 .mobile-drawer-links {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
