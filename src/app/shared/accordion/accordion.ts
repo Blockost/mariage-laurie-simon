@@ -1,7 +1,11 @@
 import { Component, input, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
-/** One accordion entry: translation keys for its header and its panel's paragraph(s). */
+/**
+ * One accordion entry: translation keys for its header and its panel's paragraph(s).
+ * Panel paragraphs are rendered as HTML (sanitized by Angular), so translations may contain
+ * links such as `<a href="…">…</a>`; headers are plain text.
+ */
 export interface AccordionItem {
   readonly title: string;
   readonly content: string | readonly string[];

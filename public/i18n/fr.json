@@ -74,7 +74,10 @@
       "Dolor sit amet tons pastel ou couleurs terre",
       "Consectetur adipiscing chaussures confortables"
     ],
-    "avoidList": ["Blanc ou ivoire (réservés à la mariée)", "Jean ou baskets"],
+    "avoidList": [
+      "Blanc ou ivoire (réservés à la mariée)",
+      "Jean ou baskets"
+    ],
     "wearTitle": "À porter",
     "avoidTitle": "À éviter"
   },
@@ -83,33 +86,33 @@
     "items": {
       "plusOne": {
         "title": "Puis-je venir accompagné(e) ?",
-        "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        "content": "Les accompagnants ont déjà été comptés lors de l'envoi des faire-parts de mariage. Si vous constatez un oubli, merci de nous prévenir au plus vite !"
       },
       "children": {
         "title": "Les enfants sont-ils les bienvenus ?",
-        "content": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        "content": "Oui, bien sûr, les enfants sont conviés au mariage. Ce sera également l'occasion de rencontrer les jumeaux Emy et Gabriel ☺\uFE0F. Lorsque vous confirmerez votre présence au repas, merci de nous indiquer le nombre d'enfants qui seront présents ainsi que leur menu (enfant ou adulte)."
       },
       "rsvp": {
         "title": "Comment confirmer ma présence, et avant quelle date ?",
-        "content": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+        "content": "Vous devriez avoir reçu un faire-part de mariage avec un lien vers un formulaire Google Forms. Dans tous les cas, vous pouvez utiliser ce lien pour confirmer votre présence : <a href=\"https://forms.gle/vCCAnLdwyc31Q94t8\" target=\"_blank\" rel=\"noopener noreferrer\">Formulaire mariage Laurie & Simon - juillet 2027 🤍</a>."
       },
       "dietaryRestrictions": {
         "title": "Y aura-t-il des options pour les régimes alimentaires particuliers ?",
-        "content": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        "content": "Nous proposons deux choix de menu : un menu omnivore et un menu végétarien. Si vous avez des restrictions alimentaires plus précises (p. ex. intolérance au gluten, allergies, etc.), merci de nous prévenir au plus vite !"
       },
       "parking": {
         "title": "Y a-t-il un parking à proximité du lieu ?",
-        "content": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam."
+        "content": "Il y a un grand parking proche de la mairie de Fuilla."
       },
       "photos": {
         "title": "Puis-je prendre des photos pendant la cérémonie ?",
-        "content": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos."
+        "content": "Vous pourrez prendre toutes les photos que vous voudrez lors du mariage. Vous aurez également la possibilité de partager toutes vos photos en temps réel grâce aux QR codes disposés sur toutes les tables (application mobile à déterminer)."
       },
       "weddingGift": {
         "title": "Comment contribuer au cadeau de mariage ?",
         "content": [
           "Votre présence est vraiment le plus beau cadeau que nous puissions espérer.",
-          "Mais si le cœur vous en dit, nous avons préparé une petite liste de mariage avec quelques-unes de nos plus grandes envies. Et si vous préférez nous soutenir financièrement dans nos premiers pas de jeunes mariés, une participation à notre cagnotte nous toucherait énormément. Merci de faire partie de cette étape si importante avec nous."
+          "Mais si le cœur vous en dit, une participation à notre cagnotte nous toucherait énormément (lien de la cagnotte bientôt disponible). Merci de faire partie de cette étape si importante avec nous."
         ]
       }
     }

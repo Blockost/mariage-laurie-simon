@@ -83,33 +83,33 @@
     "items": {
       "plusOne": {
         "title": "Puc venir amb acompanyant?",
-        "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        "content": "Els acompanyants ja es van tenir en compte en enviar les invitacions de casament. Si observeu algun oblit, aviseu-nos com més aviat millor!"
       },
       "children": {
         "title": "Els infants són benvinguts al casament?",
-        "content": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        "content": "Sí, és clar, els infants estan convidats al casament. També serà l'ocasió de conèixer els bessons Emy i Gabriel ☺️. Quan confirmeu la vostra assistència a l'àpat, indiqueu-nos quants infants vindran i quin menú prendran (infantil o d'adult)."
       },
       "rsvp": {
         "title": "Com puc confirmar l'assistència, i fins quan?",
-        "content": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+        "content": "Hauríeu d'haver rebut una invitació de casament amb un enllaç a un formulari de Google Forms. En qualsevol cas, podeu fer servir aquest enllaç per confirmar la vostra assistència: <a href=\"https://forms.gle/vCCAnLdwyc31Q94t8\" target=\"_blank\" rel=\"noopener noreferrer\">Formulaire mariage Laurie & Simon - juillet 2027 🤍</a>."
       },
       "dietaryRestrictions": {
         "title": "Hi haurà opcions per a dietes especials o restriccions alimentàries?",
-        "content": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        "content": "Oferim dos menús: un menú omnívor i un menú vegetarià. Si teniu restriccions alimentàries més concretes (p. ex. intolerància al gluten, al·lèrgies, etc.), aviseu-nos com més aviat millor!"
       },
       "parking": {
         "title": "Hi ha aparcament a prop del lloc?",
-        "content": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam."
+        "content": "Hi ha un gran aparcament a prop de l'ajuntament de Fuilla."
       },
       "photos": {
         "title": "Puc fer fotos durant la cerimònia?",
-        "content": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos."
+        "content": "Podreu fer totes les fotos que vulgueu durant el casament. També podreu compartir totes les vostres fotos en temps real gràcies als codis QR que hi haurà a totes les taules (aplicació mòbil per determinar)."
       },
       "weddingGift": {
         "title": "Com podem contribuir al regal de noces?",
         "content": [
           "La vostra presència és, de debò, el millor regal que podríem desitjar.",
-          "Però si us ve de gust fer-nos un petit detall, hem preparat una petita llista de noces amb algunes de les coses que més il·lusió ens fan. I si preferiu fer-nos costat en els nostres primers passos com a casats, una aportació al nostre futur significaria molt per a nosaltres. Gràcies per formar part d’aquest moment tan important amb nosaltres."
+          "Però si us ve de gust, una aportació a la nostra guardiola ens faria moltíssima il·lusió (l'enllaç a la guardiola estarà disponible aviat). Gràcies per formar part d’aquest moment tan important amb nosaltres."
         ]
       }
     }

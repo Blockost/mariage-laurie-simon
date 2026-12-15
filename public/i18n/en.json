@@ -83,33 +83,33 @@
     "items": {
       "plusOne": {
         "title": "Can I bring a plus-one?",
-        "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        "content": "Plus-ones were already taken into account when the wedding invitations were sent. If you notice we've missed someone, please let us know as soon as possible!"
       },
       "children": {
         "title": "Are children welcome at the wedding?",
-        "content": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        "content": "Yes, of course, children are invited to the wedding. It will also be a chance to meet the twins, Emy and Gabriel ☺️. When you RSVP for the meal, please let us know how many children will be coming and which menu they will have (kids' or adult)."
       },
       "rsvp": {
         "title": "What's the best way to RSVP, and by when?",
-        "content": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+        "content": "You should have received a wedding invitation with a link to a Google Forms form. Either way, you can use this link to RSVP: <a href=\"https://forms.gle/vCCAnLdwyc31Q94t8\" target=\"_blank\" rel=\"noopener noreferrer\">Formulaire mariage Laurie & Simon - juillet 2027 🤍</a>."
       },
       "dietaryRestrictions": {
         "title": "Will there be options for dietary restrictions?",
-        "content": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        "content": "We offer two menu options: an omnivore menu and a vegetarian menu. If you have more specific dietary restrictions (e.g. gluten intolerance, allergies, etc.), please let us know as soon as possible!"
       },
       "parking": {
         "title": "Is there parking available near the venue?",
-        "content": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam."
+        "content": "There is a large parking lot near the Fuilla town hall."
       },
       "photos": {
         "title": "Can I take photos during the ceremony?",
-        "content": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos."
+        "content": "You can take as many photos as you like during the wedding. You'll also be able to share all your photos in real time using the QR codes placed on every table (mobile app to be confirmed)."
       },
       "weddingGift": {
         "title": "How to contribute to the wedding gift?",
         "content": [
           "Your presence is truly the best gift we could ask for",
-          "But if you feel called to give a little something, we’ve put together a small registry with some of our most wished-for items. Alternatively, if you prefer to support us as we begin our married life, a contribution to our future would mean so much. Thank you for being part of this milestone with us."
+          "But if you feel called to give a little something, a contribution to our wedding fund would mean so much (link to the fund coming soon). Thank you for being part of this milestone with us."
         ]
       }
     }

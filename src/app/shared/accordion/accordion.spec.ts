@@ -93,6 +93,37 @@ describe('Accordion', () => {
     expect(paragraphs).toEqual(['First paragraph', 'Second paragraph']);
   });
 
+  it('should render links in the content as clickable anchors, keeping new-tab attributes', () => {
+    fixture.componentRef.setInput('items', [
+      {
+        title: 'Question',
+        content:
+          'See <a href="https://example.com/form" target="_blank" rel="noopener noreferrer">the form</a>.',
+      },
+    ]);
+    fixture.detectChanges();
+
+    const link = panels()[0].querySelector('p a');
+    expect(link?.getAttribute('href')).toBe('https://example.com/form');
+    expect(link?.getAttribute('target')).toBe('_blank');
+    expect(link?.getAttribute('rel')).toBe('noopener noreferrer');
+    expect(link?.textContent).toBe('the form');
+  });
+
+  it('should strip unsafe markup from the content', () => {
+    fixture.componentRef.setInput('items', [
+      {
+        title: 'Question',
+        content: 'Safe<script>alert(1)</script><img src="x" onerror="alert(1)">',
+      },
+    ]);
+    fixture.detectChanges();
+
+    const paragraph = panels()[0].querySelector('p');
+    expect(paragraph?.querySelector('script')).toBeNull();
+    expect(paragraph?.querySelector('img')?.hasAttribute('onerror')).toBeFalsy();
+  });
+
   it('should link each trigger and panel via aria-controls/aria-labelledby', () => {
     const allTriggers = triggers();
     const allPanels = panels();

@@ -95,3 +95,17 @@
   color: theme.$color-text-muted;
   line-height: 1.7;
 }
+
+// Links come from the translated HTML (e.g. the RSVP form in the FAQ). Content set via
+// innerHTML doesn't get the component's scoping attribute, hence ::ng-deep (still scoped to
+// this component's panels).
+.accordion-panel-inner ::ng-deep a {
+  color: theme.$color-ink;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover,
+  &:focus-visible {
+    color: theme.$color-sage;
+  }
+}

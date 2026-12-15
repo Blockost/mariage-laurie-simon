@@ -23,7 +23,7 @@
     >
       <div class="accordion-panel-inner">
         @for (paragraph of paragraphs(item); track $index) {
-          <p>{{ paragraph | translate }}</p>
+          <p [innerHTML]="paragraph | translate"></p>
         }
       </div>
     </div>

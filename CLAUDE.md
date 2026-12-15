@@ -107,5 +107,5 @@ Wired via `@ngx-translate/core` + `@ngx-translate/http-loader` (`provideTranslat
 
 - Style: 2-space indent, single quotes, 100-char print width (`.prettierrc`, `.editorconfig`).
 - TypeScript is strict; keep the `tsconfig.app.json` / `tsconfig.spec.json` split (app vs. test code).
-- Accessibility is expected: proper landmarks/headings, `aria-*` on interactive widgets (see accordion, drawer, language listbox), Escape closes overlays, decorative SVGs get `aria-hidden="true"`.
+- Accessibility basics only: proper landmarks/headings, Escape closes overlays. **Don't add `aria-*` attributes** (`aria-label`, `aria-hidden`, `aria-expanded`, …) in new code, translations or specs: the site is for a small, known audience, and keeping the code simple wins. Existing ones (accordion, drawer, language listbox) stay as they are; don't spend effort extending or testing them.
 - **Comments in TypeScript are JSDoc only** (`/** ... */`), placed on the declaration they describe (class, constructor, method, property, const, function). No `//` or `/* */` comments in `.ts` files — including specs and inline notes inside function bodies (use a one-line `/** ... */` there if a note is truly needed). File-level notes use `/** @file ... */`. SCSS files keep using `//` comments.

@@ -113,10 +113,11 @@ the table at the end.
 
 22. **Wedding gift FAQ answer** (`faq.items.weddingGift.content.0` and `.1`): the English
     is warm and a little informal ("if you feel called to give a little something"). Is "La
-    vostra presència és, de debò, el millor regal que podríem desitjar" natural? Do "si us ve de gust fer-nos un
-    petit detall", "les coses que més il·lusió ens fan", "fer-nos costat en els nostres
-    primers passos com a casats" and "una aportació al nostre futur" keep that tone? Guests
-    are addressed as *vosaltres* (plural) here: is that right?
+    vostra presència és, de debò, el millor regal que podríem desitjar" natural? Does "si us ve
+    de gust, una aportació a la nostra guardiola ens faria moltíssima il·lusió" keep that tone?
+    *Guardiola* translates the French *cagnotte* (a shared money pot for the couple): is it the
+    right word, or would *fons comú*, *bossa* or *aportació econòmica* be better? Guests are
+    addressed as *vosaltres* (plural) here: is that right?
     **Answer:**
 
 23. **"Encara estem preparant aquesta part, torneu aviat!"** (`comingSoon.message`, French
@@ -147,6 +148,38 @@ the table at the end.
     - **"Esperem que us toqui el cor tant com ens l'ha tocat a nosaltres"** (French *Nous
       espérons qu'il vous touchera autant qu'il nous a touchés*): is the pronoun use
       right, and does it sound natural?
+    **Answer:**
+
+26. **"Els acompanyants ja es van tenir en compte en enviar les invitacions"**
+    (`faq.items.plusOne.content`, French *Les accompagnants ont déjà été comptés lors de
+    l'envoi des faire-parts*): is *invitació* right for the French *faire-part* (printed
+    wedding announcement), or would *participació de casament* be more usual? Is "aviseu-nos
+    com més aviat millor" natural (also used in the dietary restrictions answer)?
+    **Answer:**
+
+27. **Children FAQ answer** (`faq.items.children.content`): "els bessons Emy i Gabriel"
+    (the couple's twins): fine? For the meal I used *àpat* (French *repas*) and "quin menú
+    prendran (infantil o d'adult)": natural?
+    **Answer:**
+
+28. **RSVP FAQ answer** (`faq.items.rsvp.content`): the link text at the end is the
+    French title of the Google Form ("Formulaire mariage Laurie & Simon - juillet 2027"), kept
+    as-is in every language because the form itself is only in French. Is "Hauríeu d'haver
+    rebut" natural?
+    **Answer:**
+
+29. **Dietary restrictions FAQ answer** (`faq.items.dietaryRestrictions.content`): *menú
+    omnívor* (as opposed to vegetarian): natural, or would *menú clàssic* / *menú amb carn* be
+    better? Is *p. ex.* the right abbreviation?
+    **Answer:**
+
+30. **Parking FAQ answer** (`faq.items.parking.content`): "a prop de l'ajuntament de Fuilla"
+    (French *mairie*): right word for a small village's town hall?
+    **Answer:**
+
+31. **Photos FAQ answer** (`faq.items.photos.content`): "aplicació mòbil per determinar"
+    (French *à déterminer*, not decided yet): is *per determinar* right, or *encara per
+    decidir*?
     **Answer:**
 
 ## All texts
@@ -199,12 +232,18 @@ Lorem-ipsum placeholders and fixed values (names, address, map link) are left ou
 | `dressCode.avoidTitle` | What to Avoid | À éviter | Què evitar |
 | `faq.title` | FAQ | FAQ | Preguntes freqüents |
 | `faq.items.plusOne.title` | Can I bring a plus-one? | Puis-je venir accompagné(e) ? | Puc venir amb acompanyant? |
+| `faq.items.plusOne.content` | Plus-ones were already taken into account when the wedding invitations were sent. If you notice we've missed someone, please let us know as soon as possible! | Les accompagnants ont déjà été comptés lors de l'envoi des faire-parts de mariage. Si vous constatez un oubli, merci de nous prévenir au plus vite ! | Els acompanyants ja es van tenir en compte en enviar les invitacions de casament. Si observeu algun oblit, aviseu-nos com més aviat millor! |
 | `faq.items.children.title` | Are children welcome at the wedding? | Les enfants sont-ils les bienvenus ? | Els infants són benvinguts al casament? |
+| `faq.items.children.content` | Yes, of course, children are invited to the wedding. It will also be a chance to meet the twins, Emy and Gabriel ☺️. When you RSVP for the meal, please let us know how many children will be coming and which menu they will have (kids' or adult). | Oui, bien sûr, les enfants sont conviés au mariage. Ce sera également l'occasion de rencontrer les jumeaux Emy et Gabriel ☺️. Lorsque vous confirmerez votre présence au repas, merci de nous indiquer le nombre d'enfants qui seront présents ainsi que leur menu (enfant ou adulte). | Sí, és clar, els infants estan convidats al casament. També serà l'ocasió de conèixer els bessons Emy i Gabriel ☺️. Quan confirmeu la vostra assistència a l'àpat, indiqueu-nos quants infants vindran i quin menú prendran (infantil o d'adult). |
 | `faq.items.rsvp.title` | What's the best way to RSVP, and by when? | Comment confirmer ma présence, et avant quelle date ? | Com puc confirmar l'assistència, i fins quan? |
+| `faq.items.rsvp.content` | You should have received a wedding invitation with a link to a Google Forms form. Either way, you can use this link to RSVP: <a href="https://forms.gle/vCCAnLdwyc31Q94t8" target="_blank" rel="noopener noreferrer">Formulaire mariage Laurie & Simon - juillet 2027 🤍</a>. | Vous devriez avoir reçu un faire-part de mariage avec un lien vers un formulaire Google Forms. Dans tous les cas, vous pouvez utiliser ce lien pour confirmer votre présence : <a href="https://forms.gle/vCCAnLdwyc31Q94t8" target="_blank" rel="noopener noreferrer">Formulaire mariage Laurie & Simon - juillet 2027 🤍</a>. | Hauríeu d'haver rebut una invitació de casament amb un enllaç a un formulari de Google Forms. En qualsevol cas, podeu fer servir aquest enllaç per confirmar la vostra assistència: <a href="https://forms.gle/vCCAnLdwyc31Q94t8" target="_blank" rel="noopener noreferrer">Formulaire mariage Laurie & Simon - juillet 2027 🤍</a>. |
 | `faq.items.dietaryRestrictions.title` | Will there be options for dietary restrictions? | Y aura-t-il des options pour les régimes alimentaires particuliers ? | Hi haurà opcions per a dietes especials o restriccions alimentàries? |
+| `faq.items.dietaryRestrictions.content` | We offer two menu options: an omnivore menu and a vegetarian menu. If you have more specific dietary restrictions (e.g. gluten intolerance, allergies, etc.), please let us know as soon as possible! | Nous proposons deux choix de menu : un menu omnivore et un menu végétarien. Si vous avez des restrictions alimentaires plus précises (p. ex. intolérance au gluten, allergies, etc.), merci de nous prévenir au plus vite ! | Oferim dos menús: un menú omnívor i un menú vegetarià. Si teniu restriccions alimentàries més concretes (p. ex. intolerància al gluten, al·lèrgies, etc.), aviseu-nos com més aviat millor! |
 | `faq.items.parking.title` | Is there parking available near the venue? | Y a-t-il un parking à proximité du lieu ? | Hi ha aparcament a prop del lloc? |
+| `faq.items.parking.content` | There is a large parking lot near the Fuilla town hall. | Il y a un grand parking proche de la mairie de Fuilla. | Hi ha un gran aparcament a prop de l'ajuntament de Fuilla. |
 | `faq.items.photos.title` | Can I take photos during the ceremony? | Puis-je prendre des photos pendant la cérémonie ? | Puc fer fotos durant la cerimònia? |
+| `faq.items.photos.content` | You can take as many photos as you like during the wedding. You'll also be able to share all your photos in real time using the QR codes placed on every table (mobile app to be confirmed). | Vous pourrez prendre toutes les photos que vous voudrez lors du mariage. Vous aurez également la possibilité de partager toutes vos photos en temps réel grâce aux QR codes disposés sur toutes les tables (application mobile à déterminer). | Podreu fer totes les fotos que vulgueu durant el casament. També podreu compartir totes les vostres fotos en temps real gràcies als codis QR que hi haurà a totes les taules (aplicació mòbil per determinar). |
 | `faq.items.weddingGift.title` | How to contribute to the wedding gift? | Comment contribuer au cadeau de mariage ? | Com podem contribuir al regal de noces? |
 | `faq.items.weddingGift.content.0` | Your presence is truly the best gift we could ask for | Votre présence est vraiment le plus beau cadeau que nous puissions espérer. | La vostra presència és, de debò, el millor regal que podríem desitjar. |
-| `faq.items.weddingGift.content.1` | But if you feel called to give a little something, we’ve put together a small registry with some of our most wished-for items. Alternatively, if you prefer to support us as we begin our married life, a contribution to our future would mean so much. Thank you for being part of this milestone with us. | Mais si le cœur vous en dit, nous avons préparé une petite liste de mariage avec quelques-unes de nos plus grandes envies. Et si vous préférez nous soutenir financièrement dans nos premiers pas de jeunes mariés, une participation à notre cagnotte nous toucherait énormément. Merci de faire partie de cette étape si importante avec nous. | Però si us ve de gust fer-nos un petit detall, hem preparat una petita llista de noces amb algunes de les coses que més il·lusió ens fan. I si preferiu fer-nos costat en els nostres primers passos com a casats, una aportació al nostre futur significaria molt per a nosaltres. Gràcies per formar part d’aquest moment tan important amb nosaltres. |
+| `faq.items.weddingGift.content.1` | But if you feel called to give a little something, a contribution to our wedding fund would mean so much (link to the fund coming soon). Thank you for being part of this milestone with us. | Mais si le cœur vous en dit, une participation à notre cagnotte nous toucherait énormément (lien de la cagnotte bientôt disponible). Merci de faire partie de cette étape si importante avec nous. | Però si us ve de gust, una aportació a la nostra guardiola ens faria moltíssima il·lusió (l'enllaç a la guardiola estarà disponible aviat). Gràcies per formar part d’aquest moment tan important amb nosaltres. |
 | `comingSoon.message` | We're still working on this part — check back soon! | Nous préparons encore cette partie, revenez bientôt ! | Encara estem preparant aquesta part, torneu aviat! |
