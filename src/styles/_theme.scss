@@ -1,3 +1,6 @@
+@use 'sass:color';
+@use 'sass:map';
+
 // =============================================================================
 // Theme
 // -----------------------------------------------------------------------------
@@ -7,11 +10,17 @@
 // =============================================================================
 
 // Base palette (forest) ---------------------------------------------------------
-$color-ink: oklch(0.2 0.045 155); // deep forest — dark surfaces (nav-scrolled, hero, event section, drawer, footer)
+$color-ink: oklch(
+  0.2 0.045 155
+); // deep forest — dark surfaces (nav-scrolled, hero, event section, drawer, footer)
 $color-ink-2: oklch(0.28 0.06 155); // hero gradient — mid stop
 $color-ink-3: oklch(0.24 0.05 155); // hero gradient — end stop
-$color-sage: oklch(0.68 0.039 139); // primary accent (#8d9f88) — buttons (cream text), accent text, bullets, glows
-$color-sage-light: oklch(0.68 0.039 139 / 30%); // soft sage tint — accommodations section background
+$color-sage: oklch(
+  0.68 0.039 139
+); // primary accent (#8d9f88) — buttons (cream text), accent text, bullets, glows
+$color-sage-light: oklch(
+  0.68 0.039 139 / 30%
+); // soft sage tint — accommodations section background
 $color-gold: oklch(0.78 0.13 85); // secondary accent — hover states, initials
 $color-gold-dark: oklch(0.62 0.13 80); // "avoid" accent
 $color-cream: oklch(0.97 0.02 95); // light backgrounds + text-on-dark
@@ -46,3 +55,39 @@ $nav-height: 76px;
 $z-index-nav: 100;
 $z-index-drawer: 200;
 $breakpoint-mobile: 550px;
+
+// Section surfaces --------------------------------------------------------------------
+// Background, title and body-text colors of each home-page section, keyed by section id.
+// Shared by the sections and by their coming-soon placeholder, so both look the same.
+$section-surfaces: (
+  'location': (
+    background: $color-background,
+    title: $color-ink,
+    text: $color-text-muted,
+  ),
+  'event-details': (
+    background: $color-ink,
+    title: $color-cream,
+    text: color.change($color-cream, $alpha: 0.8),
+  ),
+  'accommodations': (
+    background: $color-sage-light,
+    title: $color-ink,
+    text: $color-text-muted,
+  ),
+  'dress-code': (
+    background: $color-background,
+    title: $color-ink,
+    text: $color-text-muted,
+  ),
+  'faq': (
+    background: $color-background,
+    title: $color-ink,
+    text: $color-text-muted,
+  ),
+);
+
+// Returns a section's surface color: `$key` is `background`, `title` or `text`.
+@function section-surface($section, $key) {
+  @return map.get($section-surfaces, $section, $key);
+}

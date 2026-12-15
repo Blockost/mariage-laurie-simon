@@ -4,7 +4,7 @@
 .location-section {
   position: relative;
   padding: theme.$spacing-2xl theme.$spacing-md;
-  background: theme.$color-background;
+  background: theme.section-surface('location', background);
 }
 
 .section-inner {
@@ -21,7 +21,7 @@
   font-family: theme.$font-family-heading;
   font-weight: 700;
   font-size: clamp(2rem, 5vw, 2.75rem);
-  color: theme.$color-ink;
+  color: theme.section-surface('location', title);
   margin: 0;
 }
 

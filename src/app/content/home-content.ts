@@ -57,14 +57,12 @@ export interface HomeContent {
     wearTitle: string;
     avoidTitle: string;
   };
-  gift: {
-    navLabel: string;
-    title: string;
-    description: string;
-  };
   faq: {
     title: string;
     items: AccordionItem[];
+  };
+  comingSoon: {
+    message: string;
   };
 }
 
@@ -150,11 +148,6 @@ export const HOME_CONTENT: HomeContent = {
     wearTitle: 'dressCode.wearTitle',
     avoidTitle: 'dressCode.avoidTitle',
   },
-  gift: {
-    navLabel: 'gift.navLabel',
-    title: 'gift.title',
-    description: 'gift.description',
-  },
   faq: {
     title: 'faq.title',
     items: [
@@ -167,6 +160,13 @@ export const HOME_CONTENT: HomeContent = {
       },
       { title: 'faq.items.parking.title', content: 'faq.items.parking.content' },
       { title: 'faq.items.photos.title', content: 'faq.items.photos.content' },
+      {
+        title: 'faq.items.weddingGift.title',
+        content: ['faq.items.weddingGift.content.0', 'faq.items.weddingGift.content.1'],
+      },
     ],
+  },
+  comingSoon: {
+    message: 'comingSoon.message',
   },
 };

@@ -1,9 +1,43 @@
 <app-nav-bar />
 <app-hero />
-<app-location-section />
-<app-event-details-section />
-<app-accommodations-section />
-<app-dress-code-section />
-<app-gift-section />
-<app-faq-section />
+@switch (sections['location']) {
+  @case ('visible') {
+    <app-location-section />
+  }
+  @case ('coming-soon') {
+    <app-coming-soon-section sectionId="location" [title]="content.location.title" />
+  }
+}
+@switch (sections['event-details']) {
+  @case ('visible') {
+    <app-event-details-section />
+  }
+  @case ('coming-soon') {
+    <app-coming-soon-section sectionId="event-details" [title]="content.eventDetails.title" />
+  }
+}
+@switch (sections['accommodations']) {
+  @case ('visible') {
+    <app-accommodations-section />
+  }
+  @case ('coming-soon') {
+    <app-coming-soon-section sectionId="accommodations" [title]="content.accommodations.title" />
+  }
+}
+@switch (sections['dress-code']) {
+  @case ('visible') {
+    <app-dress-code-section />
+  }
+  @case ('coming-soon') {
+    <app-coming-soon-section sectionId="dress-code" [title]="content.dressCode.title" />
+  }
+}
+@switch (sections['faq']) {
+  @case ('visible') {
+    <app-faq-section />
+  }
+  @case ('coming-soon') {
+    <app-coming-soon-section sectionId="faq" [title]="content.faq.title" />
+  }
+}
 <app-footer />

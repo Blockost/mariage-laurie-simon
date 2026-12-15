@@ -111,12 +111,26 @@ the table at the end.
     places that may already be fully booked?
     **Answer:**
 
-22. **Gift section** (`gift.title`, `gift.description`): the English is warm and a little
-    informal ("if you feel called to give a little something"). Is "La vostra presència és,
-    de debò, el millor regal que podríem desitjar" natural? Do "si us ve de gust fer-nos un
+22. **Wedding gift FAQ answer** (`faq.items.weddingGift.content.0` and `.1`): the English
+    is warm and a little informal ("if you feel called to give a little something"). Is "La
+    vostra presència és, de debò, el millor regal que podríem desitjar" natural? Do "si us ve de gust fer-nos un
     petit detall", "les coses que més il·lusió ens fan", "fer-nos costat en els nostres
     primers passos com a casats" and "una aportació al nostre futur" keep that tone? Guests
     are addressed as *vosaltres* (plural) here: is that right?
+    **Answer:**
+
+23. **"Encara estem preparant aquesta part, torneu aviat!"** (`comingSoon.message`, French
+    *Nous préparons encore cette partie, revenez bientôt !*): shown in place of a section
+    that isn't ready yet. Is it natural? *torneu* addresses guests as *vosaltres*, like the
+    wedding gift FAQ answer: see question 2. Would *tornarem a publicar-ho aviat* or *properament*
+    read better?
+    **Answer:**
+
+24. **"Com podem contribuir al regal de noces?"** (`faq.items.weddingGift.title`, French
+    *Comment contribuer au cadeau de mariage ?*): FAQ question asked from the guests' point
+    of view (*podem*, "can we"). Would an impersonal *Com es pot contribuir…* or the
+    singular *Com puc contribuir…* (like the other FAQ questions) be more natural? Is
+    *regal de noces* right here, or *regal de casament*?
     **Answer:**
 
 ## All texts
@@ -166,9 +180,6 @@ Lorem-ipsum placeholders and fixed values (names, address, map link) are left ou
 | `dressCode.avoidList.1` | Jeans or sneakers | Jean ou baskets | Texans o sabatilles esportives |
 | `dressCode.wearTitle` | What to Wear | À porter | Què portar |
 | `dressCode.avoidTitle` | What to Avoid | À éviter | Què evitar |
-| `gift.navLabel` | Wedding Gift | Liste de mariage | Llista de noces |
-| `gift.title` | Your presence is truly the best gift we could ask for. | Votre présence est vraiment le plus beau cadeau que nous puissions espérer. | La vostra presència és, de debò, el millor regal que podríem desitjar. |
-| `gift.description` | But if you feel called to give a little something, we’ve put together a small registry with some of our most wished-for items. Alternatively, if you prefer to support us as we begin our married life, a contribution to our future would mean so much. Thank you for being part of this milestone with us. | Mais si le cœur vous en dit, nous avons préparé une petite liste de mariage avec quelques-unes de nos plus grandes envies. Et si vous préférez nous soutenir dans nos premiers pas de jeunes mariés, une participation à notre avenir nous toucherait énormément. Merci de faire partie de cette étape si importante avec nous. | Però si us ve de gust fer-nos un petit detall, hem preparat una petita llista de noces amb algunes de les coses que més il·lusió ens fan. I si preferiu fer-nos costat en els nostres primers passos com a casats, una aportació al nostre futur significaria molt per a nosaltres. Gràcies per formar part d’aquest moment tan important amb nosaltres. |
 | `faq.title` | FAQ | FAQ | Preguntes freqüents |
 | `faq.items.plusOne.title` | Can I bring a plus-one? | Puis-je venir accompagné(e) ? | Puc venir amb acompanyant? |
 | `faq.items.children.title` | Are children welcome at the wedding? | Les enfants sont-ils les bienvenus ? | Els infants són benvinguts al casament? |
@@ -176,3 +187,7 @@ Lorem-ipsum placeholders and fixed values (names, address, map link) are left ou
 | `faq.items.dietaryRestrictions.title` | Will there be options for dietary restrictions? | Y aura-t-il des options pour les régimes alimentaires particuliers ? | Hi haurà opcions per a dietes especials o restriccions alimentàries? |
 | `faq.items.parking.title` | Is there parking available near the venue? | Y a-t-il un parking à proximité du lieu ? | Hi ha aparcament a prop del lloc? |
 | `faq.items.photos.title` | Can I take photos during the ceremony? | Puis-je prendre des photos pendant la cérémonie ? | Puc fer fotos durant la cerimònia? |
+| `faq.items.weddingGift.title` | How to contribute to the wedding gift? | Comment contribuer au cadeau de mariage ? | Com podem contribuir al regal de noces? |
+| `faq.items.weddingGift.content.0` | Your presence is truly the best gift we could ask for | Votre présence est vraiment le plus beau cadeau que nous puissions espérer. | La vostra presència és, de debò, el millor regal que podríem desitjar. |
+| `faq.items.weddingGift.content.1` | But if you feel called to give a little something, we’ve put together a small registry with some of our most wished-for items. Alternatively, if you prefer to support us as we begin our married life, a contribution to our future would mean so much. Thank you for being part of this milestone with us. | Mais si le cœur vous en dit, nous avons préparé une petite liste de mariage avec quelques-unes de nos plus grandes envies. Et si vous préférez nous soutenir financièrement dans nos premiers pas de jeunes mariés, une participation à notre cagnotte nous toucherait énormément. Merci de faire partie de cette étape si importante avec nous. | Però si us ve de gust fer-nos un petit detall, hem preparat una petita llista de noces amb algunes de les coses que més il·lusió ens fan. I si preferiu fer-nos costat en els nostres primers passos com a casats, una aportació al nostre futur significaria molt per a nosaltres. Gràcies per formar part d’aquest moment tan important amb nosaltres. |
+| `comingSoon.message` | We're still working on this part — check back soon! | Nous préparons encore cette partie, revenez bientôt ! | Encara estem preparant aquesta part, torneu aviat! |

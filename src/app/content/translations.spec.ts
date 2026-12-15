@@ -48,9 +48,7 @@ describe('translations', () => {
     });
 
     it('has a non-empty string for every key', () => {
-      expect([...entries.keys()].filter((key) => !isNonEmptyString(entries.get(key)))).toEqual(
-        [],
-      );
+      expect([...entries.keys()].filter((key) => !isNonEmptyString(entries.get(key)))).toEqual([]);
     });
   });
 });

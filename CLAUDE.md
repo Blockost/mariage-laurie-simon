@@ -29,6 +29,7 @@ Consequences for any change:
 ```
 src/
   index.html                 # <noscript> fallback for reveal-on-scroll, noindex meta
+  environments/              # environment.ts (production/guests), environment.development.ts (ng serve), environment.model.ts (shared `Environment` interface)
   styles.scss                # @font-face, global resets, .reveal-on-scroll styles
   styles/_theme.scss         # design tokens (colors, fonts, spacing, breakpoint, z-index)
   styles/_animations.scss    # shared @keyframes
@@ -37,11 +38,12 @@ src/
     app.routes.ts            # '' -> Home (only route)
     content/home-content.ts  # HOME_CONTENT: typed translation keys for the whole page
     content/accommodations.ts # ACCOMMODATIONS: language-independent data (names, addresses, links) + helpers
+    content/sections.ts      # SECTION_IDS, SectionVisibility, SECTIONS_CONFIG token (section toggles)
     pages/home/
       home.html              # nav-bar, hero, sections (in order), footer
       nav-bar/               # fixed desktop nav + mobile bar/drawer; nav-links/ child
       hero/  footer/
-      sections/              # location, event-details, accommodations, dress-code, gift, faq
+      sections/              # location, event-details, accommodations, dress-code, faq, coming-soon (placeholder)
     shared/
       accordion/             # a11y accordion (used by FAQ)
       language-switcher/     # switcher component, LanguageService, supported-languages.ts
@@ -57,8 +59,11 @@ public/
   1. `pages/home/sections/<name>-section/` component (`.ts/.html/.scss/.spec.ts`), importing `TranslatePipe` and `RevealOnScroll`.
   2. Template root: `<section class="<name>-section" id="<name>" appRevealOnScroll>` → `<div class="section-inner">` → `.section-title`, then content. Global `section[id]` already gets `scroll-margin-top` for the fixed nav.
   3. Keys in `HOME_CONTENT` (+ its `HomeContent` interface) and in `en.json`.
-  4. An entry in `navItems` in `nav-bar.ts` (`fragment` must equal the section `id`).
-  5. The tag in `home.html`, in page order.
+  4. Its id in `SECTION_IDS` (`content/sections.ts`, page order) and a state in **both** `src/environments/environment*.ts` files (the `Record` type makes a missing one a compile error).
+  5. An entry in `sectionNavItems` in `nav-bar.ts` (`fragment` must equal the section `id`).
+  6. An entry in `$section-surfaces` (`styles/_theme.scss`: background, title, text colors); the section's own SCSS reads its background and title color via `theme.section-surface('<id>', …)`, and the coming-soon placeholder reuses them.
+  7. A `@switch (sections['<id>'])` block in `home.html`, in page order, with a `'visible'` case (the section) and a `'coming-soon'` case (`<app-coming-soon-section sectionId="<id>" [title]="…title key" />`).
+- **Section toggles** (build-time, rebuild to change): each section is `'visible'`, `'coming-soon'` (placeholder with the real title + `comingSoon.message`, nav link kept) or `'hidden'` (not rendered, nav link removed). Values live in `src/environments/environment.ts` (production / GitHub Pages) and `environment.development.ts` (swapped in by `fileReplacements` for the `development` configuration, i.e. `ng serve`; keep it all-visible). Components inject `SECTIONS_CONFIG`, never `environment` directly; specs override that token. Preview the guest view with `ng serve --configuration production`. Hidden sections' texts are still in the public `i18n/*.json` (accepted).
 
 ## Styling
 

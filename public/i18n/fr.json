@@ -74,17 +74,9 @@
       "Dolor sit amet tons pastel ou couleurs terre",
       "Consectetur adipiscing chaussures confortables"
     ],
-    "avoidList": [
-      "Blanc ou ivoire (réservés à la mariée)",
-      "Jean ou baskets"
-    ],
+    "avoidList": ["Blanc ou ivoire (réservés à la mariée)", "Jean ou baskets"],
     "wearTitle": "À porter",
     "avoidTitle": "À éviter"
-  },
-  "gift": {
-    "navLabel": "Liste de mariage",
-    "title": "Votre présence est vraiment le plus beau cadeau que nous puissions espérer.",
-    "description": "Mais si le cœur vous en dit, nous avons préparé une petite liste de mariage avec quelques-unes de nos plus grandes envies. Et si vous préférez nous soutenir financièrement dans nos premiers pas de jeunes mariés, une participation à notre cagnotte nous toucherait énormément. Merci de faire partie de cette étape si importante avec nous."
   },
   "faq": {
     "title": "FAQ",
@@ -112,7 +104,17 @@
       "photos": {
         "title": "Puis-je prendre des photos pendant la cérémonie ?",
         "content": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos."
+      },
+      "weddingGift": {
+        "title": "Comment contribuer au cadeau de mariage ?",
+        "content": [
+          "Votre présence est vraiment le plus beau cadeau que nous puissions espérer.",
+          "Mais si le cœur vous en dit, nous avons préparé une petite liste de mariage avec quelques-unes de nos plus grandes envies. Et si vous préférez nous soutenir financièrement dans nos premiers pas de jeunes mariés, une participation à notre cagnotte nous toucherait énormément. Merci de faire partie de cette étape si importante avec nous."
+        ]
       }
     }
+  },
+  "comingSoon": {
+    "message": "Nous préparons encore cette partie, revenez bientôt !"
   }
 }

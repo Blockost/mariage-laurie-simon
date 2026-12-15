@@ -4,7 +4,7 @@
 .event-details-section {
   position: relative;
   padding: theme.$spacing-2xl theme.$spacing-md;
-  background: theme.$color-ink;
+  background: theme.section-surface('event-details', background);
   overflow: hidden;
 }
 
@@ -24,7 +24,7 @@
   font-family: theme.$font-family-heading;
   font-weight: 700;
   font-size: clamp(2rem, 5vw, 2.75rem);
-  color: theme.$color-cream;
+  color: theme.section-surface('event-details', title);
   margin: 0 0 12px;
 }
 

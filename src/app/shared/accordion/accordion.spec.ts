@@ -81,6 +81,18 @@ describe('Accordion', () => {
     expect(panels()[0].classList.contains('is-open')).toBe(false);
   });
 
+  it('should render one paragraph per entry when the content is a list', () => {
+    fixture.componentRef.setInput('items', [
+      { title: 'Question', content: ['First paragraph', 'Second paragraph'] },
+    ]);
+    fixture.detectChanges();
+
+    const paragraphs = Array.from(panels()[0].querySelectorAll('p'), (paragraph) =>
+      paragraph.textContent?.trim(),
+    );
+    expect(paragraphs).toEqual(['First paragraph', 'Second paragraph']);
+  });
+
   it('should link each trigger and panel via aria-controls/aria-labelledby', () => {
     const allTriggers = triggers();
     const allPanels = panels();

@@ -22,7 +22,9 @@
       [attr.inert]="isOpen(i) ? null : ''"
     >
       <div class="accordion-panel-inner">
-        <p>{{ item.content | translate }}</p>
+        @for (paragraph of paragraphs(item); track $index) {
+          <p>{{ paragraph | translate }}</p>
+        }
       </div>
     </div>
   </div>

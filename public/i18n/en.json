@@ -78,11 +78,6 @@
     "wearTitle": "What to Wear",
     "avoidTitle": "What to Avoid"
   },
-  "gift": {
-    "navLabel": "Wedding Gift",
-    "title": "Your presence is truly the best gift we could ask for",
-    "description": "But if you feel called to give a little something, we’ve put together a small registry with some of our most wished-for items. Alternatively, if you prefer to support us as we begin our married life, a contribution to our future would mean so much. Thank you for being part of this milestone with us."
-  },
   "faq": {
     "title": "FAQ",
     "items": {
@@ -109,7 +104,17 @@
       "photos": {
         "title": "Can I take photos during the ceremony?",
         "content": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos."
+      },
+      "weddingGift": {
+        "title": "How to contribute to the wedding gift?",
+        "content": [
+          "Your presence is truly the best gift we could ask for",
+          "But if you feel called to give a little something, we’ve put together a small registry with some of our most wished-for items. Alternatively, if you prefer to support us as we begin our married life, a contribution to our future would mean so much. Thank you for being part of this milestone with us."
+        ]
       }
     }
+  },
+  "comingSoon": {
+    "message": "We're still working on this part — check back soon!"
   }
 }

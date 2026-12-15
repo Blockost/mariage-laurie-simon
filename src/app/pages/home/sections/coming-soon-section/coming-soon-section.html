@@ -1,0 +1,11 @@
+<section
+  class="coming-soon-section"
+  [class]="'surface-' + sectionId()"
+  [id]="sectionId()"
+  appRevealOnScroll
+>
+  <div class="section-inner">
+    <h2 class="section-title">{{ title() | translate }}</h2>
+    <p class="message">{{ content.message | translate }}</p>
+  </div>
+</section>

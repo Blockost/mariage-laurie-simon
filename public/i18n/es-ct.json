@@ -78,11 +78,6 @@
     "wearTitle": "Què portar",
     "avoidTitle": "Què evitar"
   },
-  "gift": {
-    "navLabel": "Llista de noces",
-    "title": "La vostra presència és, de debò, el millor regal que podríem desitjar.",
-    "description": "Però si us ve de gust fer-nos un petit detall, hem preparat una petita llista de noces amb algunes de les coses que més il·lusió ens fan. I si preferiu fer-nos costat en els nostres primers passos com a casats, una aportació al nostre futur significaria molt per a nosaltres. Gràcies per formar part d’aquest moment tan important amb nosaltres."
-  },
   "faq": {
     "title": "Preguntes freqüents",
     "items": {
@@ -109,7 +104,17 @@
       "photos": {
         "title": "Puc fer fotos durant la cerimònia?",
         "content": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos."
+      },
+      "weddingGift": {
+        "title": "Com podem contribuir al regal de noces?",
+        "content": [
+          "La vostra presència és, de debò, el millor regal que podríem desitjar.",
+          "Però si us ve de gust fer-nos un petit detall, hem preparat una petita llista de noces amb algunes de les coses que més il·lusió ens fan. I si preferiu fer-nos costat en els nostres primers passos com a casats, una aportació al nostre futur significaria molt per a nosaltres. Gràcies per formar part d’aquest moment tan important amb nosaltres."
+        ]
       }
     }
+  },
+  "comingSoon": {
+    "message": "Encara estem preparant aquesta part, torneu aviat!"
   }
 }

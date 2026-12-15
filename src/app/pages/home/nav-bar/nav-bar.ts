@@ -1,6 +1,7 @@
 import { afterNextRender, Component, DestroyRef, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { HOME_CONTENT } from '../../../content/home-content';
+import { SECTIONS_CONFIG, SectionId } from '../../../content/sections';
 import { LanguageSwitcher } from '../../../shared/language-switcher/language-switcher';
 import { NavItem, NavLinks } from './nav-links/nav-links';
 
@@ -16,14 +17,24 @@ export class NavBar {
   protected readonly initials = HOME_CONTENT.couple.initials;
   protected readonly nav = HOME_CONTENT.nav;
 
-  protected readonly navItems: readonly NavItem[] = [
-    { label: HOME_CONTENT.nav.home, fragment: 'home' },
+  private readonly sections = inject(SECTIONS_CONFIG);
+
+  /** Every section's nav entry, in page order; `fragment` is the section's id. */
+  private readonly sectionNavItems: readonly (NavItem & { readonly fragment: SectionId })[] = [
     { label: HOME_CONTENT.location.title, fragment: 'location' },
     { label: HOME_CONTENT.eventDetails.title, fragment: 'event-details' },
     { label: HOME_CONTENT.accommodations.title, fragment: 'accommodations' },
     { label: HOME_CONTENT.dressCode.title, fragment: 'dress-code' },
-    { label: HOME_CONTENT.gift.navLabel, fragment: 'gift' },
     { label: HOME_CONTENT.faq.title, fragment: 'faq' },
+  ];
+
+  /**
+   * The home link, then a link per section that isn't hidden (coming-soon sections keep
+   * theirs). The config is fixed at build time, so this is computed once.
+   */
+  protected readonly navItems: readonly NavItem[] = [
+    { label: HOME_CONTENT.nav.home, fragment: 'home' },
+    ...this.sectionNavItems.filter((item) => this.sections[item.fragment] !== 'hidden'),
   ];
 
   /**

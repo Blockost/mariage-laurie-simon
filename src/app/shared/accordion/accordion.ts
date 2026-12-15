@@ -1,9 +1,10 @@
 import { Component, input, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
+/** One accordion entry: translation keys for its header and its panel's paragraph(s). */
 export interface AccordionItem {
   readonly title: string;
-  readonly content: string;
+  readonly content: string | readonly string[];
 }
 
 @Component({
@@ -34,6 +35,11 @@ export class Accordion {
       }
       return next;
     });
+  }
+
+  /** The panel's paragraphs: `content` as-is when it is a list, else a single paragraph. */
+  protected paragraphs(item: AccordionItem): readonly string[] {
+    return typeof item.content === 'string' ? [item.content] : item.content;
   }
 
   protected headerId(index: number): string {

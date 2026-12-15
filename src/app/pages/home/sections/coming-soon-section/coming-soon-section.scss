@@ -1,0 +1,41 @@
+@use 'sass:map';
+@use '../../../../../styles/theme';
+
+.coming-soon-section {
+  position: relative;
+  padding: theme.$spacing-2xl theme.$spacing-md;
+}
+
+.section-inner {
+  max-width: 680px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-title {
+  font-family: theme.$font-family-heading;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin: 0;
+}
+
+.message {
+  margin: theme.$spacing-md auto 0;
+  line-height: 1.7;
+  font-size: 1.15rem;
+}
+
+// Take on the colors of the section this placeholder stands in for.
+@each $section, $surface in theme.$section-surfaces {
+  .surface-#{$section} {
+    background: map.get($surface, background);
+
+    .section-title {
+      color: map.get($surface, title);
+    }
+
+    .message {
+      color: map.get($surface, text);
+    }
+  }
+}
