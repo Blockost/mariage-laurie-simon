@@ -55,6 +55,48 @@
   }
 }
 
+// "By type" view: one toggle chip per type, with its number of places.
+.type-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: theme.$spacing-xs;
+  margin-bottom: theme.$spacing-lg;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px 4px 14px;
+    border: 1px solid theme.$color-sage;
+    border-radius: 999px;
+    background: transparent;
+    color: theme.$color-ink;
+    font: inherit;
+    cursor: pointer;
+
+    &.selected {
+      background: theme.$color-sage;
+      color: theme.$color-cream;
+    }
+
+    &:focus-visible {
+      outline: 2px solid theme.$color-ink;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.type-filter-count {
+  min-width: 1.6em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: theme.$color-sage-light;
+  color: theme.$color-ink;
+  font-size: 0.8em;
+  line-height: 1.6;
+}
+
 .group + .group {
   margin-top: theme.$spacing-xl;
 }

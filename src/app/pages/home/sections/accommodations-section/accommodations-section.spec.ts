@@ -54,6 +54,80 @@ describe('AccommodationsSection', () => {
     expect(campings[0]).toBe('Camping Le Rotja');
   });
 
+  /** The type filter chips, in type order. */
+  const chips = () => [...element.querySelectorAll<HTMLButtonElement>('.type-filter button')];
+
+  /** Indexes of the selected chips. */
+  const selectedChips = () =>
+    chips().flatMap((chip, index) => (chip.classList.contains('selected') ? [index] : []));
+
+  /** Clicks a button and waits for the view to update. */
+  const click = async (button: HTMLButtonElement) => {
+    button.click();
+    await fixture.whenStable();
+  };
+
+  /** Number of accommodations that have a type. */
+  const countOf = (type: string) =>
+    ACCOMMODATIONS.filter((a) => a.types.some((t) => t === type)).length;
+
+  describe('type filter', () => {
+    beforeEach(async () => {
+      await click(buttons()[1]);
+    });
+
+    it('is only shown in the "by type" view', async () => {
+      expect(chips().length).toBe(4);
+      await click(buttons()[0]);
+      expect(element.querySelector('.type-filter')).toBeNull();
+    });
+
+    it('labels each chip with its type and its number of places, none selected', () => {
+      const types = ['camping', 'gite', 'guesthouse', 'hotel'] as const;
+      expect(chips().map((c) => c.firstChild?.textContent?.trim())).toEqual(
+        types.map((type) => HOME_CONTENT.accommodations.types[type]),
+      );
+      expect(chips().map((c) => c.querySelector('.type-filter-count')?.textContent)).toEqual(
+        types.map((type) => String(countOf(type))),
+      );
+      expect(selectedChips()).toEqual([]);
+      expect(element.querySelectorAll('.group').length).toBe(4);
+    });
+
+    it('shows only the selected type, without a group heading, nearest first', async () => {
+      await click(chips()[1]);
+
+      expect(selectedChips()).toEqual([1]);
+      expect(element.querySelector('.group-title')).toBeNull();
+      expect(element.querySelectorAll('h4.card-title').length).toBe(0);
+      expect(element.querySelectorAll('h3.card-title').length).toBe(countOf('gite'));
+      expect(titles()).toContain('Mas d’en Benissac');
+      expect(titles()).not.toContain('Camping Le Rotja');
+      expect(titles()[0]).toBe('Domaine de Cercet');
+    });
+
+    it('selects one type at a time and clears it when clicked again', async () => {
+      await click(chips()[1]);
+      await click(chips()[3]);
+      expect(selectedChips()).toEqual([3]);
+      expect(titles().length).toBe(countOf('hotel'));
+
+      await click(chips()[3]);
+      expect(selectedChips()).toEqual([]);
+      expect(element.querySelectorAll('.group-title').length).toBe(4);
+    });
+
+    it('keeps the selection when switching views, without filtering the distance view', async () => {
+      await click(chips()[0]);
+      await click(buttons()[0]);
+      expect(titles().length).toBe(ACCOMMODATIONS.length);
+
+      await click(buttons()[1]);
+      expect(selectedChips()).toEqual([0]);
+      expect(titles().length).toBe(countOf('camping'));
+    });
+  });
+
   /** The rendered card for an accommodation name. */
   const card = (name: string) =>
     [...element.querySelectorAll('.card')].find(

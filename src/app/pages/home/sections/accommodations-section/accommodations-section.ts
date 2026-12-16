@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import {
   ACCOMMODATION_TYPES,
@@ -30,7 +30,10 @@ export interface AccommodationGroup {
   cards: AccommodationCard[];
 }
 
-/** Lists accommodations, sorted by distance or grouped by type (each group sorted by distance). */
+/**
+ * Lists accommodations, sorted by distance or grouped by type (each group sorted by distance).
+ * The "by type" view can be narrowed to a single type with toggle chips.
+ */
 @Component({
   selector: 'app-accommodations-section',
   imports: [NgTemplateOutlet, RevealOnScroll, TranslatePipe],
@@ -51,6 +54,20 @@ export class AccommodationsSection {
     type,
     cards: this.cards.filter((card) => card.types.includes(type)),
   })).filter((group) => group.cards.length > 0);
+
+  /** Type the "by type" view is narrowed to, or `null` to show every group. Kept across views. */
+  protected readonly selectedType = signal<AccommodationType | null>(null);
+
+  /** Groups shown in the "by type" view: only the selected type's, or all of them. */
+  protected readonly visibleGroups = computed(() => {
+    const selected = this.selectedType();
+    return selected ? this.groups.filter((group) => group.type === selected) : this.groups;
+  });
+
+  /** Selects a type, or clears the selection when it is already selected. */
+  protected toggleType(type: AccommodationType): void {
+    this.selectedType.update((current) => (current === type ? null : type));
+  }
 }
 
 /** Adds the display values derived from an accommodation's data. */

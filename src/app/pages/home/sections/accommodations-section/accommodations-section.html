@@ -26,14 +26,29 @@
         }
       </div>
     } @else {
-      @for (group of groups; track group.type) {
+      <div class="type-filter">
+        @for (group of groups; track group.type) {
+          <button
+            type="button"
+            [class.selected]="selectedType() === group.type"
+            (click)="toggleType(group.type)"
+          >
+            {{ content.types[group.type] | translate }}
+            <span class="type-filter-count">{{ group.cards.length }}</span>
+          </button>
+        }
+      </div>
+
+      @for (group of visibleGroups(); track group.type) {
         <div class="group">
-          <h3 class="group-title">{{ content.types[group.type] | translate }}</h3>
+          @if (!selectedType()) {
+            <h3 class="group-title">{{ content.types[group.type] | translate }}</h3>
+          }
           <div class="cards">
             @for (card of group.cards; track card.name) {
               <ng-container
                 [ngTemplateOutlet]="cardTemplate"
-                [ngTemplateOutletContext]="{ $implicit: card, nested: true }"
+                [ngTemplateOutletContext]="{ $implicit: card, nested: !selectedType() }"
               />
             }
           </div>
