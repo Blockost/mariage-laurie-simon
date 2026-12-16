@@ -21,6 +21,11 @@ export interface HomeContent {
     initials: string;
     weddingDate: string;
   };
+  ourStory: {
+    title: string;
+    photoAlt: string;
+    paragraphs: string[];
+  };
   location: {
     title: string;
     venueName: string;
@@ -85,6 +90,11 @@ export const HOME_CONTENT: HomeContent = {
     names: 'couple.names',
     initials: 'couple.initials',
     weddingDate: 'couple.weddingDate',
+  },
+  ourStory: {
+    title: 'ourStory.title',
+    photoAlt: 'ourStory.photoAlt',
+    paragraphs: ['ourStory.paragraphs.0', 'ourStory.paragraphs.1', 'ourStory.paragraphs.2'],
   },
   location: {
     title: 'location.title',

@@ -43,7 +43,7 @@ src/
       home.html              # nav-bar, hero, sections (in order), footer
       nav-bar/               # fixed desktop nav + mobile bar/drawer; nav-links/ child
       hero/  footer/
-      sections/              # location, event-details, accommodations, dress-code, faq, coming-soon (placeholder)
+      sections/              # our-story (always shown, not toggleable), location, event-details, accommodations, dress-code, faq, coming-soon (placeholder)
     shared/
       accordion/             # a11y accordion (used by FAQ)
       language-switcher/     # switcher component, LanguageService, supported-languages.ts
@@ -63,6 +63,7 @@ public/
   5. An entry in `sectionNavItems` in `nav-bar.ts` (`fragment` must equal the section `id`).
   6. An entry in `$section-surfaces` (`styles/_theme.scss`: background, title, text colors); the section's own SCSS reads its background and title color via `theme.section-surface('<id>', …)`, and the coming-soon placeholder reuses them.
   7. A `@switch (sections['<id>'])` block in `home.html`, in page order, with a `'visible'` case (the section) and a `'coming-soon'` case (`<app-coming-soon-section sectionId="<id>" [title]="…title key" />`).
+- **Our story section** (`sections/our-story-section/`) comes right after the hero and is always rendered: it is not in `SECTION_IDS` or the environment files, and its nav link is always shown (like Home). Its `::before` draws a gradient over the bottom of the hero into its `$color-charcoal` background, so the two join without a seam; for that reason `appRevealOnScroll` sits on its `.section-inner`, not on the `<section>` (a moving section would move the fade too).
 - **Section toggles** (build-time, rebuild to change): each section is `'visible'`, `'coming-soon'` (placeholder with the real title + `comingSoon.message`, nav link kept) or `'hidden'` (not rendered, nav link removed). Values live in `src/environments/environment.ts` (production / GitHub Pages) and `environment.development.ts` (swapped in by `fileReplacements` for the `development` configuration, i.e. `ng serve`; keep it all-visible). Components inject `SECTIONS_CONFIG`, never `environment` directly; specs override that token. Preview the guest view with `ng serve --configuration production`. Hidden sections' texts are still in the public `i18n/*.json` (accepted).
 
 ## Styling

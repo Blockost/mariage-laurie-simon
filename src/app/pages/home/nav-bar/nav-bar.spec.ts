@@ -57,10 +57,11 @@ describe('NavBar', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should expose one nav item per home section, labeled from HOME_CONTENT, plus a leading home item', () => {
+  it('should expose one nav item per home section, labeled from HOME_CONTENT, after the home and our-story items', () => {
     const labels = component['navItems'].map((item) => item.label);
     expect(labels).toEqual([
       HOME_CONTENT.nav.home,
+      HOME_CONTENT.ourStory.title,
       HOME_CONTENT.location.title,
       HOME_CONTENT.eventDetails.title,
       HOME_CONTENT.accommodations.title,

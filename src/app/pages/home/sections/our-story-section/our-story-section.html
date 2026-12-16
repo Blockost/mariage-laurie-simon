@@ -1,0 +1,25 @@
+<section class="our-story-section" id="our-story">
+  <!-- Revealed on the inner div, so the fade over the hero (::before) never moves. -->
+  <div class="section-inner" appRevealOnScroll>
+    <h2 class="section-title">{{ content.title | translate }}</h2>
+    <div class="story-row">
+      <div class="story-photo">
+        <img
+          class="story-photo-img"
+          src="images/wedding_us_bw.jpeg"
+          width="1463"
+          height="2048"
+          loading="lazy"
+          decoding="async"
+          [alt]="content.photoAlt | translate"
+        />
+      </div>
+      <div class="story-text">
+        @for (paragraph of content.paragraphs; track paragraph) {
+          <p class="story-paragraph">{{ paragraph | translate }}</p>
+        }
+        <p class="story-signature">{{ signature | translate }}</p>
+      </div>
+    </div>
+  </div>
+</section>

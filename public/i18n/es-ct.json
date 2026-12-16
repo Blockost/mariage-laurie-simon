@@ -12,6 +12,15 @@
     "initials": "L & S",
     "weddingDate": "17 de juliol de 2027"
   },
+  "ourStory": {
+    "title": "La nostra història",
+    "photoAlt": "La Laurie i el Simon abraçats, retrat en blanc i negre",
+    "paragraphs": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam.",
+      "Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.",
+      "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    ]
+  },
   "location": {
     "title": "Lloc",
     "venueName": "Domaine de la mairie de Fuilla",

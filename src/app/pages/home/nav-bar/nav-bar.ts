@@ -29,11 +29,12 @@ export class NavBar {
   ];
 
   /**
-   * The home link, then a link per section that isn't hidden (coming-soon sections keep
-   * theirs). The config is fixed at build time, so this is computed once.
+   * The home and "our story" links (always shown), then a link per section that isn't hidden
+   * (coming-soon sections keep theirs). The config is fixed at build time, so this is computed once.
    */
   protected readonly navItems: readonly NavItem[] = [
     { label: HOME_CONTENT.nav.home, fragment: 'home' },
+    { label: HOME_CONTENT.ourStory.title, fragment: 'our-story' },
     ...this.sectionNavItems.filter((item) => this.sections[item.fragment] !== 'hidden'),
   ];
 

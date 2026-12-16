@@ -37,6 +37,10 @@ describe('Home', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should always render the our-story section, right after the hero', () => {
+    expect(element.querySelector('app-hero + app-our-story-section')).not.toBeNull();
+  });
+
   it('should render a visible section normally', () => {
     expect(element.querySelector('app-location-section')).not.toBeNull();
     expect(element.querySelector('app-coming-soon-section #location')).toBeNull();

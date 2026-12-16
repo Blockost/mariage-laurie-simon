@@ -1,0 +1,134 @@
+@use 'sass:color';
+@use '../../../../../styles/theme';
+
+// Stays below the hero's scroll arrow (~65% of the hero's height).
+$fade-height: clamp(200px, 38vh, 420px);
+
+.our-story-section {
+  position: relative;
+  z-index: 1; // paints the fade above the hero
+  padding: theme.$spacing-xl theme.$spacing-md theme.$spacing-2xl;
+  background: theme.$color-charcoal;
+  color: color.change(theme.$color-cream, $alpha: 0.8);
+
+  // Two layers drawn over the bottom of the hero, so the sections join without a visible
+  // edge: ::before blurs the photo's grain progressively (blur masked from none to full),
+  // ::after darkens it into this section's background, fully opaque before the edge.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    height: $fade-height;
+    pointer-events: none;
+  }
+
+  &::before {
+    backdrop-filter: blur(18px);
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 10%,
+      rgb(0 0 0 / 16%) 26%,
+      rgb(0 0 0 / 50%) 42%,
+      rgb(0 0 0 / 84%) 58%,
+      black 74%
+    );
+  }
+
+  // Alpha follows a smoothstep curve (no slope breaks, so no visible bands), opaque at 88%.
+  &::after {
+    background: linear-gradient(
+      to bottom,
+      color.change(theme.$color-charcoal, $alpha: 0) 0%,
+      color.change(theme.$color-charcoal, $alpha: 0.043) 11%,
+      color.change(theme.$color-charcoal, $alpha: 0.156) 22%,
+      color.change(theme.$color-charcoal, $alpha: 0.316) 33%,
+      color.change(theme.$color-charcoal, $alpha: 0.5) 44%,
+      color.change(theme.$color-charcoal, $alpha: 0.684) 55%,
+      color.change(theme.$color-charcoal, $alpha: 0.844) 66%,
+      color.change(theme.$color-charcoal, $alpha: 0.957) 77%,
+      theme.$color-charcoal 88%
+    );
+  }
+}
+
+.section-inner {
+  max-width: theme.$max-content-width;
+  margin-inline: auto;
+}
+
+.section-title {
+  font-family: theme.$font-family-heading;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  color: theme.$color-cream;
+  text-align: center;
+  margin: 0 0 theme.$spacing-xl;
+}
+
+.story-row {
+  display: flex;
+  gap: theme.$spacing-xl;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-photo {
+  flex: 0 1 40%;
+  max-width: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid color.change(theme.$color-cream, $alpha: 0.15);
+  box-shadow: 0 0 60px color.change(theme.$color-cream, $alpha: 0.12);
+}
+
+.story-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.story-text {
+  flex: 1 1 0;
+  max-width: 520px;
+}
+
+.story-paragraph {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  margin: 0 0 theme.$spacing-md;
+}
+
+.story-signature {
+  font-family: theme.$font-family-script;
+  font-size: 2.25rem;
+  color: theme.$color-cream;
+  text-align: center;
+  margin: theme.$spacing-lg 0 0;
+
+  &::before,
+  &::after {
+    content: '~';
+    margin-inline: 0.4em;
+  }
+}
+
+@media (max-width: theme.$breakpoint-mobile) {
+  .story-row {
+    flex-direction: column;
+    gap: theme.$spacing-lg;
+  }
+
+  // Photo first, at most 60vh tall (width derived from the photo's ratio).
+  .story-photo {
+    flex: none;
+    width: 100%;
+    max-width: min(100%, calc(60vh * 1463 / 2048));
+  }
+
+  .story-text {
+    flex: none;
+  }
+}

@@ -3,6 +3,7 @@ import { HOME_CONTENT } from '../../content/home-content';
 import { SECTIONS_CONFIG } from '../../content/sections';
 import { NavBar } from './nav-bar/nav-bar';
 import { Hero } from './hero/hero';
+import { OurStorySection } from './sections/our-story-section/our-story-section';
 import { LocationSection } from './sections/location-section/location-section';
 import { EventDetailsSection } from './sections/event-details-section/event-details-section';
 import { AccommodationsSection } from './sections/accommodations-section/accommodations-section';
@@ -16,6 +17,7 @@ import { Footer } from './footer/footer';
   imports: [
     NavBar,
     Hero,
+    OurStorySection,
     LocationSection,
     EventDetailsSection,
     AccommodationsSection,
