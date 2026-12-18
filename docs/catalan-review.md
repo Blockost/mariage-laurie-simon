@@ -183,6 +183,22 @@ the table at the end.
     decidir*?
     **Answer:**
 
+32. **Our story** (`ourStory.paragraphs.0`–`.2`): a short, personal and slightly poetic text.
+    Several doubts:
+    - **"els castells boirosos d'Escòcia"**, **"les planes nevades del Quebec"**, **"les llums
+      de París"**: natural? *del Quebec* (with article) or *de Quebec*?
+    - **"s'escriu a quatre mans i amb dos petits cors més"** (French *s'écrit à quatre mains
+      et deux petits cœurs de plus*, a nod to the couple's twins): does *a quatre mans* work in
+      Catalan the way it does in French, and does the "two more little hearts" image still read?
+    - **"Que aquest dia estigui a l'altura de l'alegria que ens doneu"** (French *Que ce jour
+      soit à la hauteur de la joie que vous nous apportez*): natural, or would *sigui digne de*
+      be better?
+    - **"i que sigueu molts a acompanyar-nos"** (French *que vous soyez nombreux à nous y
+      rejoindre*): this may be a gallicism. Would *i esperem que vingueu ben nombrosos* or
+      *que hi siguem tots* sound more natural?
+    - Guests are addressed as *vosaltres* (see question 2).
+    **Answer:**
+
 ## All texts
 
 Lorem-ipsum placeholders and fixed values (names, address, map link) are left out.
@@ -198,6 +214,9 @@ Lorem-ipsum placeholders and fixed values (names, address, map link) are left ou
 | `couple.weddingDate` | July 17, 2027 | 17 juillet 2027 | 17 de juliol de 2027 |
 | `ourStory.title` | Our Story | Notre histoire | La nostra història |
 | `ourStory.photoAlt` | Laurie and Simon embracing, black and white portrait | Laurie et Simon enlacés, portrait en noir et blanc | La Laurie i el Simon abraçats, retrat en blanc i negre |
+| `ourStory.paragraphs.0` | From the misty castles of Scotland to the snowy plains of Quebec, by way of the lights of Paris, we have built our life step by step. Each step brought us a little closer, until it led us here. | Des châteaux embrumés d'Écosse aux plaines enneigées du Québec, en passant par les lumières de Paris, nous avons construit notre vie pas à pas. Chaque étape nous a rapprochés un peu plus, jusqu'à nous mener ici. | Dels castells boirosos d'Escòcia a les planes nevades del Quebec, passant per les llums de París, hem construït la nostra vida pas a pas. Cada etapa ens ha apropat una mica més, fins a portar-nos aquí. |
+| `ourStory.paragraphs.1` | Today, we write our story together, now with two more little hearts. It felt only natural to seal this love by celebrating it by your side. | Aujourd'hui, notre histoire s'écrit à quatre mains et deux petits cœurs de plus. Il nous a semblé tout naturel de sceller cet amour en le célébrant à vos côtés. | Avui, la nostra història s'escriu a quatre mans i amb dos petits cors més. Ens ha semblat ben natural segellar aquest amor celebrant-lo al vostre costat. |
+| `ourStory.paragraphs.2` | May this day live up to the joy you bring us, and may many of you join us there. From the bottom of our hearts, thank you, each and every one of you: we can't wait to share these moments together. | Que ce jour soit à la hauteur de la joie que vous nous apportez, et que vous soyez nombreux à nous y rejoindre. Du fond du cœur, merci à chacun d'entre vous : nous avons hâte de partager ces moments ensemble. | Que aquest dia estigui a l'altura de l'alegria que ens doneu, i que sigueu molts a acompanyar-nos. De tot cor, gràcies a cadascun de vosaltres: tenim moltes ganes de compartir aquests moments amb vosaltres. |
 | `location.title` | Location | Lieu | Lloc |
 | `location.description` | Nestled in the Rotja valley, in the heart of the Conflent, Fuilla is a peaceful Catalan village of some 400 inhabitants, watched over by the majestic Canigou, the legendary peak sung by poets. Having spent many happy moments in this valley, choosing this wonderful place for our wedding came naturally to us. We hope it will touch your heart as it touched ours. | Niché dans la vallée de la Rotja, au cœur du Conflent, Fuilla est un paisible village catalan d'environ 400 habitants, veillé par le majestueux Canigou, sommet légendaire chanté par les poètes. Après y avoir passé de nombreux moments heureux, c'est tout naturellement que nous avons choisi ce lieu merveilleux pour célébrer notre mariage. Nous espérons qu'il vous touchera autant qu'il nous a touchés. | Situat a la vall de la Rotja, al cor del Conflent, Fuilla és un tranquil poble català d'uns 400 habitants, vetllat pel majestuós Canigó, el cim llegendari cantat pels poetes. Després d'haver-hi passat molts moments feliços, hem escollit amb tota naturalitat aquest indret meravellós per celebrar el nostre casament. Esperem que us toqui el cor tant com ens l'ha tocat a nosaltres. |
 | `location.directionsLabel` | Get Directions | Itinéraire | Com arribar-hi |
